@@ -1,0 +1,521 @@
+[
+ {
+  "id": "cat-301-perguntas-para-desvendar-o-evangelho",
+  "title": "301 Perguntas: Para Desvendar o Evangelho de Marcos",
+  "type": "Bible Commentary",
+  "subject": "Bible commentaries",
+  "authors": [
+   "Souza, Itamir Neves de"
+  ],
+  "language": "Portuguese"
+ },
+ {
+  "id": "cat-1890-darby-bible",
+  "title": "1890 Darby Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Darby, John Nelson"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-almeida-revista-e-atualizada",
+  "title": "Almeida Revista e Atualizada",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "Portuguese"
+ },
+ {
+  "id": "asv",
+  "title": "American Standard Version",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-anmerkungen-der-scofield-bibel",
+  "title": "Anmerkungen der Scofield-Bibel",
+  "type": "Study Bible",
+  "subject": "Study Bibles",
+  "authors": [
+   "Scofield, C. I."
+  ],
+  "language": "German"
+ },
+ {
+  "id": "cat-apocrypha-of-the-old-testament",
+  "title": "Apocrypha of the Old Testament",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Charles, R. H."
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-apparatus-for-the-greek-new-testament-sb",
+  "title": "Apparatus for the Greek New Testament: SBL Edition",
+  "type": "Bible Apparatus",
+  "subject": "Bible Apparatus",
+  "authors": [
+   "Holmes, Michael W."
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-arabic-bible-smith-van-dyke-",
+  "title": "Arabic Bible (Smith & Van Dyke)",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "Arabic"
+ },
+ {
+  "id": "cat-la-bible-louis-segond-1910",
+  "title": "La Bible Louis Segond 1910",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Segond, Louis"
+  ],
+  "language": "French"
+ },
+ {
+  "id": "cat-la-bible-segond-21",
+  "title": "La Bible Segond 21",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "French"
+ },
+ {
+  "id": "cat-la-biblia-de-las-am-ricas",
+  "title": "La Biblia de las Américas",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "Spanish"
+ },
+ {
+  "id": "cat-calwer-bibellexikon-biblisches-handw-rte",
+  "title": "Calwer Bibellexikon: Biblisches Handwörterbuch illustriert",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Zeller, Paul"
+  ],
+  "language": "German"
+ },
+ {
+  "id": "cat-the-cambridge-paragraph-bible-of-the-aut",
+  "title": "The Cambridge Paragraph Bible of the Authorized English Version",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Scrivener, Frederick Henry Ambrose"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-la-chequera-del-banco-de-la-fe",
+  "title": "La Chequera del Banco de la Fe",
+  "type": "Calendar Devotion",
+  "subject": "Devotional calendars",
+  "authors": [
+   "Spurgeon, Charles H."
+  ],
+  "language": "Spanish"
+ },
+ {
+  "id": "cat-christian-standard-bible",
+  "title": "Christian Standard Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "vulg",
+  "title": "Clementine Vulgate",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Tweedale, Michael"
+  ],
+  "language": "Latin"
+ },
+ {
+  "id": "cat-commentaire-concis-de-matthew-henry",
+  "title": "Commentaire concis de Matthew Henry",
+  "type": "Bible Commentary",
+  "subject": "Bible commentaries",
+  "authors": [
+   "Henry, Matthew"
+  ],
+  "language": "French"
+ },
+ {
+  "id": "jfb",
+  "title": "Commentary Critical and Explanatory on the Whole Bible",
+  "type": "Bible Commentary",
+  "subject": "Bible commentaries",
+  "authors": [
+   "Brown, David",
+   "Fausset, A. R.",
+   "Jamieson, Robert"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-diccionario-b-blico-lexham",
+  "title": "Diccionario Bíblico Lexham",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Barry, John D.",
+   "Wentz, Lazarus"
+  ],
+  "language": "Spanish"
+ },
+ {
+  "id": "cat-dicion-rio-b-blico-lexham-conciso-",
+  "title": "Dicionário Bíblico Lexham (Conciso)",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Barry, John D.",
+   "Bomar, David",
+   "Brown, Derek R.",
+   "Klippenstein, Rachel",
+   "Mangum, Douglas",
+   "Ritzema, Elliot",
+   "Sinclair Wolcott, Carrie",
+   "Wentz, Lazarus",
+   "Widder, Wendy"
+  ],
+  "language": "Portuguese"
+ },
+ {
+  "id": "cat-dictionnaire-de-la-bible-ou-concordance-",
+  "title": "Dictionnaire de la Bible ou concordance raisonnée des Saintes Écritures",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Bost, Jean-Augustin"
+  ],
+  "language": "French"
+ },
+ {
+  "id": "drc",
+  "title": "Douay-Rheims Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "easton",
+  "title": "Easton’s Bible Dictionary",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Easton, M. G."
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-einf-hrende-vortr-ge-zum-neuen-testament",
+  "title": "Einführende Vorträge zum Neuen Testament",
+  "type": "Bible Commentary",
+  "subject": "Bible commentaries",
+  "authors": [
+   "Kelly, William"
+  ],
+  "language": "German"
+ },
+ {
+  "id": "gerelb1905",
+  "title": "Elberfelder 1905",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Darby, John Nelson",
+   "von Poseck, Julius Anton",
+   "Brockhaus, Carl"
+  ],
+  "language": "German"
+ },
+ {
+  "id": "cat-english-standard-version",
+  "title": "English Standard Version",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-faithlife-study-bible",
+  "title": "Faithlife Study Bible",
+  "type": "Study Bible",
+  "subject": "Study Bibles",
+  "authors": [
+   "Barry, John D.",
+   "Bomar, David",
+   "Brown, Derek R.",
+   "Custis, Miles",
+   "Grigoni, Michael R.",
+   "Heiser, Michael S.",
+   "Mangum, Douglas",
+   "Ritzema, Elliot",
+   "Whitehead, Matthew M."
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-faithlife-study-bible-infographics",
+  "title": "Faithlife Study Bible Infographics",
+  "type": "Media Collection",
+  "subject": "Media Collection",
+  "authors": [
+   "KarBel Media",
+   "Hubbard, Shiloh",
+   "Ritzema, Elliot",
+   "Watkins, Corbin",
+   "Wentz, Lazarus"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-faithlife-study-bible-photos",
+  "title": "Faithlife Study Bible Photos",
+  "type": "Media Collection",
+  "subject": "Media Collection",
+  "authors": [
+   "Sarti Design",
+   "Faith Based Expeditions",
+   "Goodman, Shaun",
+   "Myers, Richard"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-god-s-word-translation",
+  "title": "GOD’S WORD Translation",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "God’s Word to the Nations Bible Society"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-giovanni-diodati-bibbia",
+  "title": "Giovanni Diodati Bibbia",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "Italian"
+ },
+ {
+  "id": "cat-good-news-translation",
+  "title": "Good News Translation",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "American Bible Society"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-the-greek-new-testament-sbl-edition",
+  "title": "The Greek New Testament: SBL Edition",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Holmes, Michael W."
+  ],
+  "language": "Greek"
+ },
+ {
+  "id": "cat-the-holman-christian-standard-bible",
+  "title": "The Holman Christian Standard Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Holman Bible Publishers"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "kjv",
+  "title": "The Holy Bible: King James Version",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-interactive-infographics-from-the-faithl",
+  "title": "Interactive Infographics from the Faithlife Study Bible",
+  "type": "Interactive",
+  "subject": "Interactive",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-king-james-version",
+  "title": "King James Version",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-the-king-james-version-apocrypha",
+  "title": "The King James Version Apocrypha",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-lbla-indice-de-t-picos",
+  "title": "LBLA Indice de Tópicos",
+  "type": "Bible Concordance",
+  "subject": "Bible Concordance",
+  "authors": [],
+  "language": "Spanish"
+ },
+ {
+  "id": "cat-legacy-standard-bible",
+  "title": "Legacy Standard Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "English"
+ },
+ {
+  "id": "cat-the-lexham-bible-dictionary",
+  "title": "The Lexham Bible Dictionary",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Barry, John D.",
+   "Bomar, David",
+   "Brown, Derek R.",
+   "Klippenstein, Rachel",
+   "Mangum, Douglas",
+   "Ritzema, Elliot",
+   "Sinclair Wolcott, Carrie",
+   "Wentz, Lazarus",
+   "Widder, Wendy"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-the-lexham-english-bible",
+  "title": "The Lexham English Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Harris, W. Hall, III",
+   "Ritzema, Elliot",
+   "Brannan, Rick",
+   "Mangum, Douglas",
+   "Dunham, John",
+   "Reimer, Jeffrey A.",
+   "Wierenga, Micah"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-lexham-hebrew-bible",
+  "title": "Lexham Hebrew Bible",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [],
+  "language": "Hebrew"
+ },
+ {
+  "id": "cat-lexham-",
+  "title": "Lexham 성경사전 (축약본)",
+  "type": "Encyclopedia",
+  "subject": "Bible dictionaries & encyclopedias",
+  "authors": [
+   "Barry, John D.",
+   "Bomar, David",
+   "Brown, Derek R.",
+   "Klippenstein, Rachel",
+   "Mangum, Douglas",
+   "Ritzema, Elliot",
+   "Sinclair Wolcott, Carrie",
+   "Wentz, Lazarus",
+   "Widder, Wendy"
+  ],
+  "language": "Korean"
+ },
+ {
+  "id": "cat-logos-help",
+  "title": "Logos Help",
+  "type": "Manual",
+  "subject": "Manual",
+  "authors": [
+   "Faithlife"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-luther-1912",
+  "title": "Luther 1912",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Luther, Martin"
+  ],
+  "language": "German"
+ },
+ {
+  "id": "cat-manzanas-de-oro-vol-i-",
+  "title": "Manzanas de oro (Vol. I)",
+  "type": "Monograph",
+  "subject": "Theology",
+  "authors": [
+   "Brooks, Thomas"
+  ],
+  "language": "Spanish"
+ },
+ {
+  "id": "cat-manzanas-de-oro-vol-ii-",
+  "title": "Manzanas de oro (Vol. II)",
+  "type": "Monograph",
+  "subject": "Theology",
+  "authors": [
+   "Brooks, Thomas"
+  ],
+  "language": "Spanish"
+ },
+ {
+  "id": "cat-matthew-henry-s-concise-commentary-on-th",
+  "title": "Matthew Henry’s Concise Commentary on the Bible",
+  "type": "Bible Commentary",
+  "subject": "Bible commentaries",
+  "authors": [
+   "Henry, Matthew",
+   "Scott, Thomas"
+  ],
+  "language": "English"
+ },
+ {
+  "id": "cat-the-message-the-bible-in-contemporary-la",
+  "title": "The Message: The Bible in Contemporary Language",
+  "type": "Bible",
+  "subject": "Bible",
+  "authors": [
+   "Peterson, Eugene H."
+  ],
+  "language": "English"
+ }
+]

@@ -1,0 +1,320 @@
+@use "./page-docx-theme";
+@use "./prosemirror-overrides";
+
+/* ============================================
+   EDITOR SHELL LAYOUT
+   Container, grid, sidebars, toolbar positioning.
+   ============================================ */
+
+.page-docx__editor {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  [data-pdf-visible="true"] .page-docx__editor {
+    align-items: end;
+  }
+}
+
+.page-docx__editor .tiptap.ProseMirror {
+  --page-docx-editor-shadow-mask-width: 0.75rem;
+
+  margin: 0;
+  border: 1px solid var(--page-docx-border-editor);
+  border-radius: var(--tt-radius-sm);
+  box-shadow:
+    0px 0.54px 1.49px 0px rgba(0, 0, 0, 0.02),
+    0px 1.5px 4.13px 0px rgba(0, 0, 0, 0.03);
+  -webkit-text-size-adjust: auto !important;
+  // text-size-adjust: auto;
+}
+
+.page-docx__wrapper {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.page-docx__setup-error {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 38rem;
+  margin: 6rem auto;
+  padding: 1rem;
+  border: 1px solid var(--tt-gray-light-a-200);
+  border-radius: var(--tt-radius-sm);
+  color: var(--page-docx-text-primary);
+  background-color: var(--page-docx-bg-editor);
+}
+
+/* ============================================
+   TOOLBAR & BUTTONS
+   ============================================ */
+.tiptap-toolbar[data-variant="fixed"] {
+  border: 1px solid var(--tt-gray-light-a-200);
+}
+
+.tiptap-toolbar-group {
+  flex: 0 0 auto;
+}
+
+.page-docx-toolbar-overflow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.page-docx-toolbar-overflow-items {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: 0.25rem;
+  overflow: hidden;
+
+  > [data-toolbar-overflow-item] {
+    flex-shrink: 0;
+  }
+}
+
+.page-docx-toolbar-overflow-item,
+.page-docx-toolbar-reserved {
+  display: flex;
+  align-items: center;
+}
+
+.page-docx-toolbar-overflow-trigger,
+.page-docx-toolbar-reserved {
+  flex: 0 0 auto;
+}
+
+.page-docx-toolbar-reserved {
+  gap: 0.25rem;
+}
+
+.page-docx-toolbar-overflow-popover {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .page-docx__toolbar {
+    position: fixed !important;
+  }
+}
+
+@media (max-width: 639px) {
+  // Below 640px the overflow menu is disabled; show every item in a single
+  // horizontally scrollable row instead of clipping/collapsing into a popover.
+  .page-docx-toolbar-overflow-items {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .page-docx__grid-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* ============================================
+   TOOLBAR POSITION (top / bottom)
+   ============================================ */
+.tiptap-toolbar[data-position="top"][data-variant="fixed"] {
+  position: fixed !important;
+  top: 0 !important;
+  border-bottom: 1px solid var(--page-docx-toolbar-border-color);
+  width: 100%;
+}
+
+.tiptap-toolbar[data-position="bottom"][data-variant="fixed"] {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 0 !important;
+  border-top: 1px solid var(--page-docx-toolbar-border-color);
+  border-bottom: none;
+  width: 100%;
+}
+
+body:has(.tiptap-toolbar[data-position="top"][data-variant="fixed"])
+  .page-docx__grid-container {
+  padding-top: calc(
+    var(--tt-toolbar-height) + var(--page-docx-editor-edge-gap)
+  );
+}
+
+body:has(.tiptap-toolbar[data-position="bottom"]) .page-docx__editor {
+  padding-bottom: calc(var(--tt-toolbar-height) + 1rem);
+}
+
+.page-docx-line-spacing-popover .tiptap-input-group:focus-within,
+.page-docx-line-spacing-popover .tiptap-input-group:has(input:focus-visible) {
+  border: 1px solid var(--tt-brand-color-500);
+}
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+@media (min-width: 1280px) {
+  .page-docx__xl-hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-docx__xl-hidden[data-zoomed="true"] {
+    display: block;
+  }
+}
+
+.page-docx__grid-container {
+  --page-docx-editor-edge-gap: 2.25rem;
+
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: var(--page-docx-editor-edge-gap);
+
+  &.is-loading {
+    height: 100%;
+    min-height: 0;
+  }
+
+  &[data-pdf-loaded="true"] {
+    padding-bottom: max(30vh, var(--page-docx-editor-edge-gap));
+  }
+
+  /* Enable horizontal scrolling when zoomed */
+  &[data-zoomed="true"] {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-docx__grid-container {
+    --page-docx-editor-edge-gap: 0.5rem;
+
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-top: calc(
+      var(--tt-toolbar-height) + var(--page-docx-editor-edge-gap)
+    ) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-docx__grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    transition: grid-template-columns 150ms ease;
+  }
+
+  /* When PDF preview is hidden, collapse the right column */
+  .page-docx__grid-container[data-pdf-visible="false"] {
+    grid-template-columns: 1fr 0fr;
+    gap: 0;
+  }
+
+  .page-docx__grid-container .page-docx__sidebar-right {
+    transition: opacity 0.3s ease;
+  }
+
+  .page-docx__grid-container[data-pdf-visible="false"]
+    .page-docx__sidebar-right {
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .page-docx__grid-container[data-pdf-visible="false"]
+    .page-docx__sidebar-left {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.page-docx__sidebar-left,
+.page-docx__sidebar-right {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+}
+
+.is-loading .page-docx__sidebar-left,
+.is-loading .page-docx__sidebar-right {
+  min-height: 0;
+}
+
+@media (min-width: 1024px) {
+  .page-docx__sidebar-left[data-zoomed="true"],
+  .page-docx__sidebar-right[data-zoomed="true"] {
+    overflow: visible;
+  }
+
+  /* When zoomed, allow grid to expand beyond viewport */
+  .page-docx__grid-container[data-zoomed="true"] {
+    width: max-content;
+    height: max-content;
+    min-width: 100%;
+  }
+
+  /* When zoomed with PDF visible, size each column to its own content
+     instead of 1fr 1fr which forces equal widths */
+  .page-docx__grid-container[data-zoomed="true"][data-pdf-visible="true"] {
+    grid-template-columns: max-content max-content;
+  }
+}
+
+/* Page token pill — visual decoration for {page} / {total} / {pages} */
+.tiptap-footer-editor-overlay .tiptap-page-number-mention,
+.tiptap-header-editor-overlay .tiptap-page-number-mention {
+  display: inline-block;
+  padding: 1px 0.1em;
+  margin: 0 1px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.813rem;
+  line-height: 1.3;
+  background-color: var(--tt-brand-color-100);
+  color: var(--tt-brand-color-400);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: -0.01em;
+}
+
+// Override
+.tiptap-button {
+  &[data-weight="xs"] {
+    width: 0.625rem;
+    min-width: 0.625rem;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+.tiptap-dropdown-menu-content {
+  min-width: fit-content;
+}
+
+.tiptap.ProseMirror ol,
+.tiptap.ProseMirror ul {
+  margin-top: 0;
+}

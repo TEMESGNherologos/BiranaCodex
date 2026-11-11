@@ -1,0 +1,38 @@
+// Layout glue so the Tiptap templates (written for a full-page app) fit inside workspace tiles.
+.sw-editor-host { display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--surface); }
+.sw-editor-host .simple-editor-wrapper, .sw-editor-host .notion-like-editor-wrapper { width: 100%; height: 100%; overflow: auto; }
+.sw-editor-host .simple-editor-content { max-width: 720px; }
+.sw-editor-host .spinner-container { min-height: 200px; }
+.sw-editor-host .notion-like-editor-layout { min-height: 0; }
+
+.comment-dock { display: flex; flex-direction: column; height: 300px; flex: none; border-top: 2px solid var(--primary); background: var(--surface); min-height: 0; }
+.comment-dock .note-list { border-right: 1px solid var(--line); overflow: auto; }
+.vn-c { color: var(--primary); font-weight: 700; margin-left: 1px; cursor: pointer; font-size: .72em; }
+
+// ---- document-style editor
+.sw-doc-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sw-doc-toolbar { flex: none; flex-wrap: wrap; row-gap: 2px; border-bottom: 1px solid var(--line); background: var(--surface); padding: 4px 8px; }
+.sw-docbtn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border-radius: 6px; color: var(--text); font-size: 13px; &:hover { background: var(--hover); } &.on { background: var(--primary-soft); color: var(--primary); } }
+.sw-doc-body { flex: 1; display: flex; min-height: 0; background: var(--bg); }
+.sw-doc-side { width: 230px; flex: none; overflow: auto; border-right: 1px solid var(--line); background: var(--surface); padding: 10px; font-size: 13px; h4 { margin: 0 0 8px; } }
+.sw-muted { color: var(--muted); }
+.sw-outline-row { display: block; width: 100%; text-align: left; padding: 4px 8px; border-radius: 4px; &:hover { background: var(--hover); } }
+.sw-version { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); small { color: var(--muted); } span { display: flex; align-items: center; gap: 4px; } }
+.sw-doc-scroll { flex: 1; overflow: auto; padding: 24px 16px 60px; }
+.sw-doc-zoom { width: max-content; margin: 0 auto; }
+.sw-doc-sheet { position: relative; width: var(--page-w); min-height: var(--page-h); padding: var(--page-m); background: #fff; color: #1b1f27; box-shadow: 0 1px 6px rgba(0,0,0,.25); box-sizing: border-box; }
+.sw-doc-guides { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--page-h) - 3px), rgba(0,0,0,.14) calc(var(--page-h) - 3px), rgba(0,0,0,.14) var(--page-h)); }
+.sw-doc-hf { position: absolute; left: var(--page-m); right: var(--page-m); font: 11px var(--font-ui); color: #888; }
+.sw-doc-header { top: calc(var(--page-m) / 2 - 6px); } .sw-doc-footer { bottom: calc(var(--page-m) / 2 - 6px); text-align: center; }
+.sw-doc-content { outline: none; min-height: 60vh; line-height: 1.5; font-size: 16px; }
+.sw-doc-content p { margin: 0 0 .6em; } .sw-doc-content h1, .sw-doc-content h2, .sw-doc-content h3, .sw-doc-content h4 { margin: .9em 0 .4em; }
+.sw-doc-content table { border-collapse: collapse; width: 100%; } .sw-doc-content td, .sw-doc-content th { border: 1px solid #b8bec9; padding: 4px 8px; vertical-align: top; } .sw-doc-content th { background: #f3f4f6; }
+.sw-page-break { margin: 1.2em 0; border-top: 2px dashed #9aa3b2; text-align: center; height: 0; &::after { content: "page break"; position: relative; top: -.75em; background: #fff; padding: 0 8px; font: 10px var(--font-ui); color: #9aa3b2; } }
+.sw-doc-status { flex: none; display: flex; gap: 16px; padding: 4px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface); }
+@media print {
+  body * { visibility: hidden !important; }
+  .sw-doc-sheet, .sw-doc-sheet * { visibility: visible !important; }
+  .sw-doc-sheet { position: absolute !important; left: 0; top: 0; width: 100% !important; min-height: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .sw-doc-guides, .sw-doc-hf { display: none !important; }
+  .sw-page-break { page-break-after: always; border: 0; height: 0; margin: 0; &::after { content: none; } }
+}

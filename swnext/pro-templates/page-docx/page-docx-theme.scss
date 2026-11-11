@@ -1,0 +1,66 @@
+/* ============================================
+   COLOR & THEME VARIABLES + GLOBAL BASE STYLES
+   ============================================ */
+:root {
+  --page-docx-theme-text: var(--tt-gray-light-900);
+  --page-docx-text-primary: var(--tt-gray-light-900);
+  --page-docx-bg-body: rgb(247 247 247);
+  --page-docx-bg-editor: var(--white);
+  --page-docx-bg-loading: var(--tt-scrollbar-color);
+  --page-docx-border-editor: var(--tt-gray-light-a-100);
+  --page-docx-brand-lighter: var(--tt-brand-color-200);
+  --page-docx-brand-light: var(--tt-brand-color-400);
+  --page-docx-brand-primary: var(--tt-brand-color-500);
+  --page-docx-scrollbar-color: var(--tt-scrollbar-color);
+  --page-docx-opacity: 0.7;
+  --page-docx-header-footer-opacity: 0.55;
+  --page-docx-toolbar-border-color: var(--tt-gray-light-a-200);
+}
+
+.dark {
+  --page-docx-bg-body: #0e0e11;
+  --page-docx-border-editor: var(--tt-gray-dark-a-100);
+  --page-docx-opacity: 0.8;
+  --page-docx-header-footer-opacity: 0.66;
+  --page-docx-toolbar-border-color: var(--tt-scrollbar-color);
+  --page-docx-theme-text: var(--tt-gray-dark-900);
+}
+
+/* ============================================
+   TYPOGRAPHY & BASE STYLES
+   ============================================ */
+body {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  padding: 0;
+  color: var(--page-docx-theme-text);
+  background-color: var(--page-docx-bg-body);
+  height: 100vh;
+}
+
+body .tiptap.ProseMirror {
+  color: var(--page-docx-text-primary);
+}
+
+/* ============================================
+   SCROLLBAR STYLES
+   ============================================ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--page-docx-scrollbar-color) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 0.25rem;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--page-docx-scrollbar-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

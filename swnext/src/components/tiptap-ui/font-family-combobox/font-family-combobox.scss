@@ -1,0 +1,101 @@
+:root {
+  --tiptap-font-combobox-title-color: var(--tt-gray-light-a-600);
+  --tiptap-font-combobox-hint-color: var(--tt-gray-light-a-400);
+  --tiptap-font-combobox-empty-color: var(--tt-gray-light-a-400);
+}
+
+:root.dark,
+.dark {
+  --tiptap-font-combobox-title-color: var(--tt-gray-dark-a-600);
+  --tiptap-font-combobox-hint-color: var(--tt-gray-dark-a-400);
+  --tiptap-font-combobox-empty-color: var(--tt-gray-dark-a-400);
+}
+
+.tiptap-font-combobox {
+  &-content {
+    min-width: 16rem;
+    max-height: min(var(--popover-available-height, 32em), 32em);
+  }
+
+  &-list {
+    padding-right: 0.625rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tt-scrollbar-color) transparent;
+
+    &::-webkit-scrollbar {
+      width: 0.25rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--tt-scrollbar-color);
+      border-radius: 9999px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  &-item {
+    height: auto;
+    padding: 0.375rem 0.625rem;
+
+    &-content {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    &-title,
+    &-hint {
+      text-align: left;
+    }
+
+    &-title {
+      overflow: hidden;
+      color: var(--tiptap-font-combobox-title-color);
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &-hint {
+      color: var(--tiptap-font-combobox-hint-color);
+      font-size: 0.7rem;
+      font-weight: 400;
+    }
+
+    &-check {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      color: var(--tt-brand-color-500);
+      opacity: 0;
+      transition: opacity 150ms ease;
+
+      [data-active-state="on"] & {
+        opacity: 1;
+      }
+    }
+  }
+
+  &-empty {
+    padding: 1rem 0.625rem;
+    color: var(--tiptap-font-combobox-empty-color);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  &-search {
+    min-height: 32px;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--tt-radius-lg);
+
+    &:focus-visible {
+      border: 1px solid var(--tt-brand-color-500);
+    }
+  }
+}

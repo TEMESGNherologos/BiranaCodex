@@ -1,0 +1,43 @@
+/* ============================================
+   PREVIEW
+   ============================================ */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: 0.625rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.preview__item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-left: var(--indent, 0);
+
+  &--l1 {
+    --indent: 0;
+  }
+
+  &--l2 {
+    --indent: 0.75rem;
+  }
+
+  &--l3 {
+    --indent: 1.5rem;
+  }
+}
+
+.preview__marker {
+  flex-shrink: 0;
+}
+
+.preview__line {
+  height: 0.0625rem;
+  flex: 1;
+  background: #9ca3af;
+}

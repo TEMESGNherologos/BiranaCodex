@@ -1,0 +1,1927 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 1,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "NON-DISCLOSURE AGREEMENT"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This Non-Disclosure Agreement (“"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Agreement"
+        },
+        {
+          "type": "text",
+          "text": "”) is entered into as of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Effective Date]"
+        },
+        {
+          "type": "text",
+          "text": " (“"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Effective Date"
+        },
+        {
+          "type": "text",
+          "text": "”) by and between "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Disclosing Party Name]"
+        },
+        {
+          "type": "text",
+          "text": ", a "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Entity Type]"
+        },
+        {
+          "type": "text",
+          "text": " organized under the laws of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Jurisdiction]"
+        },
+        {
+          "type": "text",
+          "text": ", with its principal place of business at "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Address]"
+        },
+        {
+          "type": "text",
+          "text": " (“"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Disclosing Party"
+        },
+        {
+          "type": "text",
+          "text": "”), and "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Receiving Party Name]"
+        },
+        {
+          "type": "text",
+          "text": ", a "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Entity Type]"
+        },
+        {
+          "type": "text",
+          "text": " organized under the laws of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Jurisdiction]"
+        },
+        {
+          "type": "text",
+          "text": ", with its principal place of business at "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Address]"
+        },
+        {
+          "type": "text",
+          "text": " (“"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Receiving Party"
+        },
+        {
+          "type": "text",
+          "text": "”). "
+        },
+        {
+          "type": "text",
+          "text": "Party and Receiving Party may each be referred to herein as a “"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Party"
+        },
+        {
+          "type": "text",
+          "text": "” and collectively as the “"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Parties"
+        },
+        {
+          "type": "text",
+          "text": ".”"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "1. Purpose"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "numberingFormat": "decimal-nested",
+        "start": 1,
+        "type": null
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The Parties intend to engage in discussions and evaluations relating to a potential business relationship or transaction (the "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "“Purpose”"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "orderedList",
+              "attrs": {
+                "numberingFormat": null,
+                "start": 1,
+                "type": null
+              },
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "In connection with the Purpose, the Disclosing Party may disclose certain Confidential Information to the Receiving Party."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "This Agreement sets forth the terms and conditions governing the disclosure and protection of such Confidential Information."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "2. Definition of Confidential Information"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "numberingFormat": "decimal-paren",
+        "start": 1,
+        "type": null
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "“Confidential Information”"
+                },
+                {
+                  "type": "text",
+                  "text": " means any and all non-public information disclosed by the Disclosing Party to the Receiving Party, whether disclosed orally, visually, in writing, electronically, or in any other form."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Confidential Information includes, without limitation:"
+                }
+              ]
+            },
+            {
+              "type": "orderedList",
+              "attrs": {
+                "numberingFormat": null,
+                "start": 1,
+                "type": null
+              },
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "technical data;"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "product designs, inventions, and know-how;"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "trade secrets and proprietary information;"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "financial information and strategic plans;"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "customer lists, pricing, and marketing materials;"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "software, algorithms, and business methods; and"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "textAlign": null,
+                        "contextualSpacing": null,
+                        "spacingBefore": null,
+                        "spacingAfter": null,
+                        "lineHeight": null,
+                        "fontSize": null,
+                        "indent": null,
+                        "firstLineIndent": null
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "any analyses, summaries, reports, or other materials prepared by the Receiving Party that contain, reflect, or are derived from such information."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Confidential Information also includes information of third parties that the Disclosing Party is obligated to keep confidential."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "3. Obligations of Receiving Party"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Receiving Party shall:"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "numberingFormat": "decimal-paren",
+        "start": 1,
+        "type": null
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Maintain all Confidential Information in strict confidence and use at least the same degree of care as it uses to protect its own confidential information of a similar nature, but in no event less than a commercially reasonable degree of care;"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Use the Confidential Information solely for the Purpose and for no other purpose whatsoever;"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Not disclose any Confidential Information to any third party except as expressly permitted under this Agreement; and"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Limit access to the Confidential Information to its directors, officers, employees, contractors, accountants, and legal advisors (collectively, “"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Representatives"
+                },
+                {
+                  "type": "text",
+                  "text": "”) who have a legitimate need to know the information for the Purpose and who are bound by written confidentiality obligations no less restrictive than those contained herein."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Receiving Party shall be responsible for any breach of this Agreement by its Representatives."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Receiving Party shall promptly notify Disclosing Party of any unauthorized use or disclosure of Confidential Information and shall cooperate fully in any efforts by Disclosing Party to prevent or remedy such unauthorized use or disclosure."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "4. Exclusions from Confidential Information"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Confidential Information shall not include information that Receiving Party can demonstrate by competent written evidence:"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "numberingFormat": "decimal-paren",
+        "start": 1,
+        "type": null
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Was lawfully in its possession prior to disclosure by Disclosing Party and without restriction on use or disclosure;"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Is or becomes publicly available through no breach of this Agreement;"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Is received lawfully from a third party without restriction; or"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null,
+                "contextualSpacing": null,
+                "spacingBefore": null,
+                "spacingAfter": null,
+                "lineHeight": null,
+                "fontSize": null,
+                "indent": null,
+                "firstLineIndent": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Is independently developed by Receiving Party without use of, reliance upon, or reference to the Confidential Information."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A combination of features shall not be deemed non-confidential merely because individual features are generally known; the combination itself must be publicly known."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "5. Legally Compelled Disclosure"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In the event Receiving Party is required by law, regulation, subpoena, or court order to disclose any Confidential Information, Receiving Party may do so "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "only"
+        },
+        {
+          "type": "text",
+          "text": " to the extent legally required and "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "shall"
+        },
+        {
+          "type": "text",
+          "text": ", to the extent permitted by law, provide Disclosing Party with prompt written notice to allow Disclosing Party to seek a protective order or other appropriate remedy."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Receiving Party shall cooperate with such efforts and shall disclose only the minimum amount of information necessary to comply with the legal obligation."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "6. Term; Survival"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This Agreement shall commence on the Effective Date and shall remain in full force and effect for a period of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[X] years"
+        },
+        {
+          "type": "text",
+          "text": ", unless terminated earlier by either Party upon thirty (30) days’ written notice."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Notwithstanding any termination or expiration, Receiving Party’s obligations with respect to Confidential Information shall survive for a period of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Y] years"
+        },
+        {
+          "type": "text",
+          "text": " from the date of disclosure, or for so long as such information remains a trade secret under applicable law, whichever period is longer."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "7. Return or Destruction of Confidential Information"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Upon the earlier of (a) termination of this Agreement, or (b) written request by Disclosing Party, Receiving Party shall immediately cease use of all Confidential Information and shall, at Disclosing Party’s election, either:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "(i) return all Confidential Information and all copies thereof, or"
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "(ii) destroy all such materials and provide written certification of destruction."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "One (1) archival copy may be retained if required by applicable law or internal compliance policies, provided it remains subject to the confidentiality obligations herein."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "8. Ownership; No License"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "All Confidential Information is and shall remain the sole and exclusive property of Disclosing Party. No intellectual property rights, licenses, or other rights of any kind are granted or implied by this Agreement other than the limited right to use the Confidential Information solely for the Purpose."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "9. No Obligation to Proceed"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Nothing in this Agreement obligates either Party to proceed with any proposed transaction or business relationship. Each Party reserves the right, in its sole discretion, to discontinue discussions at any time without liability."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "10. Remedies"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Receiving Party acknowledges that any unauthorized use or disclosure of Confidential Information may cause irreparable harm to Disclosing Party, and that monetary damages may be inadequate. Accordingly, Disclosing Party shall be entitled to seek immediate injunctive relief, specific performance, or any other equitable remedy without the necessity of posting bond or proving actual damages."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "11. Disclaimer of Warranties"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ALL CONFIDENTIAL INFORMATION IS PROVIDED “AS IS,” WITHOUT ANY REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR NON-INFRINGEMENT."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "12. Limitation of Liability"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE USE OF CONFIDENTIAL INFORMATION."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13. Miscellaneous"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.1 Entire Agreement"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This Agreement constitutes the entire agreement between the Parties regarding the subject matter hereof and supersedes all prior and contemporaneous agreements, proposals, and communications."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.2 Amendments"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "No amendment or modification of this Agreement shall be valid unless in writing and signed by authorized representatives of both Parties."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.3 Severability"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "If any provision of this Agreement is found unenforceable, the remaining provisions shall remain in full force and effect."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.4 Assignment"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Neither Party may assign this Agreement, whether by operation of law or otherwise, without the prior written consent of the other Party, except that either Party may assign this Agreement in connection with a merger, acquisition, or sale of substantially all of its assets."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.5 Governing Law; Jurisdiction"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This Agreement shall be governed by and construed in accordance with the laws of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Governing Law Jurisdiction]"
+        },
+        {
+          "type": "text",
+          "text": ", without regard to conflicts-of-law principles. Any dispute arising out of or relating to this Agreement shall be brought exclusively in the courts located in "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "[Jurisdiction]"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.6 Notices"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "All notices required under this Agreement must be in writing and shall be deemed delivered when personally delivered, sent by internationally recognized courier, or sent by registered or certified mail to the addresses stated above."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 3,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "13.7 Waiver"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "No failure or delay in enforcing any provision constitutes a waiver of such provision or any other provision."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": null,
+        "level": 2,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "14. Counterparts; Electronic Signatures"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": null,
+        "contextualSpacing": null,
+        "spacingBefore": null,
+        "spacingAfter": null,
+        "lineHeight": null,
+        "fontSize": null,
+        "indent": null,
+        "firstLineIndent": null
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This Agreement may be executed in counterparts, each of which shall be deemed an original, and all counterparts together shall constitute one and the same instrument. Execution and delivery via electronic means (including PDF and e-signature platforms) shall have the same force and effect as an original signature."
+        }
+      ]
+    }
+  ]
+}

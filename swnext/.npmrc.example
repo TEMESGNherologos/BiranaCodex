@@ -1,0 +1,5 @@
+# Only needed to enable the Tiptap Pro templates in pro-templates/ (see pro-templates/README.md).
+# Put the token in an environment variable; never commit it.
+legacy-peer-deps=true
+@tiptap-pro:registry=https://registry.tiptap.dev/
+//registry.tiptap.dev/:_authToken=${TIPTAP_PRO_TOKEN}

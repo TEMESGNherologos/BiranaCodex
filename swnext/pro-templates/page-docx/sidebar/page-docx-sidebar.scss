@@ -1,0 +1,362 @@
+:root {
+  // Panel chrome
+  --tt-panel-tab-strip-bg: var(--tt-gray-light-a-100);
+  --tt-panel-tab-active-bg: var(--white);
+  --tt-panel-label-color: var(--tt-gray-light-a-500);
+  --tt-panel-footer-bg: rgba(56, 56, 56, 0.03);
+  --tt-panel-footer-border: var(--tt-gray-light-a-100);
+  --tt-panel-bg: var(--white);
+
+  --tt-panel-group-label-color: var(--black);
+
+  // Interactive states
+  --tt-interactive-hover-bg: var(--tt-gray-light-200);
+  --tt-interactive-hover-color: var(--tt-gray-light-a-900);
+
+  // Document size picker
+  --tt-size-item-title-color: var(--tt-gray-light-a-900);
+  --tt-size-item-subtitle-color: var(--tt-gray-light-a-400);
+  --tt-size-item-check-color: var(--tt-brand-color-500);
+
+  // Color swatch border
+  --tt-color-swatch-border: var(--tt-gray-light-a-200);
+}
+
+.dark {
+  --tt-panel-tab-strip-bg: var(--tt-gray-dark-a-100);
+  --tt-panel-tab-active-bg: var(--black);
+  --tt-panel-label-color: var(--tt-gray-dark-a-600);
+  --tt-panel-footer-bg: rgba(200, 200, 200, 0.03);
+  --tt-panel-footer-border: var(--tt-gray-dark-a-100);
+  --tt-panel-bg: var(--tt-gray-dark-a-900);
+
+  --tt-panel-group-label-color: var(--white);
+
+  --tt-interactive-hover-bg: var(--tt-gray-dark-200);
+  --tt-interactive-hover-color: var(--tt-gray-dark-a-900);
+
+  --tt-size-item-title-color: var(--tt-gray-dark-a-900);
+  --tt-size-item-subtitle-color: var(--tt-gray-dark-a-400);
+  --tt-size-item-check-color: var(--tt-brand-color-500);
+
+  --tt-color-swatch-border: var(--tt-gray-dark-a-200);
+}
+
+.page-docx-sidebar {
+  top: 46px;
+}
+
+.page-docx-sidebar.tiptap-sidebar[data-mode="overlay"][data-style="elevated"] {
+  margin: 0.5rem;
+}
+
+.page-docx-sidebar.tiptap-sidebar[data-open="false"][data-side="right"] {
+  transform: translateX(calc(100% + 0.5rem));
+}
+
+@media (max-width: 640px) {
+  .page-docx-sidebar.tiptap-sidebar {
+    --page-docx-sidebar-inset: 0.188rem;
+
+    top: var(--page-docx-sidebar-inset);
+    right: var(--page-docx-sidebar-inset);
+    bottom: auto !important;
+    left: var(--page-docx-sidebar-inset);
+    z-index: 60;
+    width: calc(100% - (var(--page-docx-sidebar-inset) * 2)) !important;
+    max-width: none !important;
+    height: calc(100svh - (var(--page-docx-sidebar-inset) * 2));
+    height: calc(100dvh - (var(--page-docx-sidebar-inset) * 2));
+    max-height: calc(100dvh - (var(--page-docx-sidebar-inset) * 2));
+    margin: 0 !important;
+    border: 1px solid var(--tt-sidebar-border-color-subdued);
+    border-radius: var(--tt-radius-xl);
+    box-shadow: var(--tt-sidebar-shadow);
+    overflow: hidden;
+  }
+
+  .page-docx-sidebar.tiptap-sidebar[data-open="false"][data-side="right"] {
+    transform: translateX(calc(100% + var(--page-docx-sidebar-inset)));
+  }
+
+  .page-docx-sidebar.tiptap-sidebar[data-open="true"][data-side="right"] {
+    transform: translateX(0);
+  }
+}
+
+// ─── Shared Placeholders ──────────────────────────────────────────────────────
+
+%tab-raised {
+  box-shadow:
+    0px 0.54px 1.49px 0px rgba(0, 0, 0, 0.02),
+    0px 1.5px 4.13px 0px rgba(0, 0, 0, 0.03);
+}
+
+%label-meta {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--tt-panel-label-color);
+}
+
+// ─── Panel Tabs ───────────────────────────────────────────────────────────────
+
+.tiptap-panel-tabs {
+  background-color: var(--tt-panel-tab-strip-bg);
+  border-radius: var(--tt-radius-lg);
+  padding: 0.25rem;
+
+  .tiptap-button {
+    &[data-active="false"] {
+      background-color: transparent;
+    }
+
+    &[data-active="true"] {
+      @extend %tab-raised;
+      background-color: var(--tt-panel-tab-active-bg);
+
+      &:hover {
+        background-color: var(--tt-panel-tab-active-bg);
+      }
+    }
+  }
+
+  // Variant: tabs stretch to fill available width
+  &--fill {
+    flex-grow: 1;
+
+    .tiptap-button-group {
+      flex-grow: 1;
+    }
+
+    .tiptap-button {
+      flex-grow: 1;
+
+      .tiptap-button-text {
+        text-align: center;
+      }
+
+      &[data-active="true"] {
+        @extend %tab-raised;
+      }
+    }
+  }
+}
+
+.tiptap-panel-tabs.tiptap-button-group-horizontal
+  > .tiptap-button[data-slot="tiptap-button"],
+.tiptap-panel-tabs
+  .tiptap-button-group-horizontal
+  > .tiptap-button[data-slot="tiptap-button"] {
+  border-top-left-radius: var(--tt-radius-md) !important;
+  border-top-right-radius: var(--tt-radius-md) !important;
+  border-bottom-right-radius: var(--tt-radius-md) !important;
+  border-bottom-left-radius: var(--tt-radius-md) !important;
+}
+
+// ─── Panel Group ──────────────────────────────────────────────────────────────
+
+.tiptap-panel-group-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0.5rem;
+  margin-bottom: 0;
+  color: var(--tt-panel-group-label-color);
+}
+
+// ─── Panel Footer ─────────────────────────────────────────────────────────────
+
+.tiptap-panel-footer,
+.tiptap-panel-footer--paginated {
+  flex-direction: column;
+  gap: 0.125rem;
+  border-top: 1px solid var(--tt-panel-footer-border);
+  background-color: var(--tt-panel-footer-bg);
+
+  .tiptap-label {
+    @extend %label-meta;
+    margin: 0.5rem;
+  }
+}
+
+.tiptap-panel-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+// ─── Panel ────────────────────────────────────────────────────────────────────
+
+.tiptap-panel {
+  padding: 0.375rem;
+
+  .tiptap-panel-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tiptap-panel-group-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 0.625rem 0.5rem;
+
+    .tiptap-panel-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .tiptap-checkbox-row .tiptap-label {
+      font-weight: 500;
+    }
+
+    .tiptap-label {
+      @extend %label-meta;
+    }
+
+    .tiptap-panel-input-row .tiptap-input-group:focus-within,
+    .tiptap-panel-input-row .tiptap-input-group:has(input:focus-visible) {
+      border: 1px solid var(--tt-brand-color-500);
+    }
+  }
+}
+
+.tiptap-combobox-label {
+  @extend %label-meta;
+}
+
+// ─── Panel Separator ──────────────────────────────────────────────────────────
+
+.tiptap-panel-separator {
+  width: calc(100% - 1rem);
+  margin: 0 0.5rem;
+}
+
+// ─── Checkbox Row ─────────────────────────────────────────────────────────────
+
+.tiptap-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// ─── Document Settings ────────────────────────────────────────────────────────
+
+.tiptap-document-field-grid {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tiptap-document-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1;
+
+  .tiptap-input-group:focus-within,
+  .tiptap-input-group:has(input:focus-visible) {
+    border: 1px solid var(--tt-brand-color-500);
+  }
+}
+
+// ─── Document Size Picker Item ────────────────────────────────────────────────
+
+.tiptap-document-size-item {
+  display: flex;
+  position: relative;
+  width: 100%;
+  cursor: default;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.875rem;
+  outline: none;
+  user-select: none;
+
+  &[data-active-item] {
+    background-color: var(--tt-interactive-hover-bg);
+    color: var(--tt-interactive-hover-color);
+  }
+}
+
+.tiptap-document-size-item-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.125rem;
+}
+
+.tiptap-document-size-item-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tt-size-item-title-color);
+}
+
+.tiptap-document-size-item-subtitle {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--tt-size-item-subtitle-color);
+}
+
+.tiptap-document-size-item-dims {
+  font-size: 0.6875rem;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.tiptap-document-size-item-check {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  font-size: 24px;
+  color: var(--tt-size-item-check-color);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  // Visible when the parent item is selected
+  [data-active-state] & {
+    opacity: 1;
+  }
+}
+
+// ─── Accessibility ────────────────────────────────────────────────────────────
+
+.page-docx-document-bg-color-indicator {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 -0.175rem;
+  border-radius: var(--tt-radius-xl);
+  background-color: var(--page-docx-document-bg-color-indicator);
+  transition: transform 0.2s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    border-radius: inherit;
+    box-sizing: border-box;
+    border: 1px solid var(--page-docx-document-bg-color-indicator);
+    filter: brightness(95%);
+    mix-blend-mode: multiply;
+
+    .dark & {
+      filter: brightness(140%);
+      mix-blend-mode: lighten;
+    }
+  }
+}
+
+// extend
+
+.tiptap-document-field .tiptap-combobox-list {
+  max-height: 300px;
+}

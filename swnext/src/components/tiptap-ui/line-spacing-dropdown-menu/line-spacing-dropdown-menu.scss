@@ -1,0 +1,115 @@
+:root {
+  --tt-panel-label-color: var(--tt-gray-light-a-500);
+  --tt-panel-group-label-color: var(--black);
+  --tt-size-item-check-color: var(--tt-brand-color-500);
+}
+
+.dark {
+  --tt-panel-label-color: var(--tt-gray-dark-a-600);
+  --tt-panel-group-label-color: var(--white);
+  --tt-size-item-check-color: var(--tt-brand-color-500);
+}
+
+// ─── Header ─────────────────────────────────────────────────────────────────
+
+.line-spacing__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+// ─── Panel ──────────────────────────────────────────────────────────────────
+
+.tiptap-control-panel-group-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0.5rem;
+  margin-bottom: 0;
+  color: var(--tt-panel-group-label-color);
+}
+
+.tiptap-control-panel {
+  .tiptap-control-panel-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tiptap-control-panel-group-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 0.625rem 0.5rem;
+
+    .tiptap-label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--tt-panel-label-color);
+    }
+  }
+}
+
+// ─── Paragraph spacing fields ─────────────────────────────────────────────────
+
+.tiptap-field-grid {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tiptap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1;
+}
+
+// ─── Active preset check ──────────────────────────────────────────────────────
+
+.tiptap-button-icon.tiptap-item-check {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  font-size: 24px;
+  color: var(--tt-size-item-check-color);
+}
+
+.line-spacing-unit-menu {
+  .tiptap-button[role="menuitem"] {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+// ─── Popover sizing ───────────────────────────────────────────────────────────
+// One stable width for both preset and custom modes, with every row spanning
+// the full width so items line up at an equal width (instead of each shrinking
+// to its own content).
+.line-spacing-popover {
+  width: 16rem;
+
+  // Fill the fixed width instead of the card's default shrink-to-content/center.
+  .tiptap-card,
+  .tiptap-card-body {
+    width: 100%;
+  }
+
+  .tiptap-card {
+    align-items: stretch;
+  }
+
+  .tiptap-button-group,
+  .tiptap-control-panel {
+    width: 100%;
+  }
+
+  // The preset + add/remove rows (role="menuitem") fill the width and keep their
+  // label left-aligned with any check / badge pushed to the trailing edge.
+  .tiptap-button[role="menuitem"] {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

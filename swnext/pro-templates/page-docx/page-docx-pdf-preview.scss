@@ -1,0 +1,103 @@
+/* ============================================
+   PDF PREVIEW (react-pdf)
+   ============================================ */
+
+.pdf-preview-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.375rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+
+  // Positioned from the card's rect and sized to its full scrollable content
+  // (set in <LoadingOverlay>), so the blur covers the whole preview document.
+  // Kept `fixed` (not absolute) so backdrop-filter still blurs the sibling
+  // .pdf-preview-document, which is on its own compositing layer (translateZ).
+  > .pdf-preview-loading-overlay {
+    position: fixed;
+    z-index: 20;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+    background: transparent;
+
+    // NOTE: unprefixed only — pairing it with a manual -webkit- copy makes
+    // lightningcss (Next's CSS minifier) downlevel to ONLY -webkit-, which
+    // current Chrome ignores. It auto-adds the prefix for Safari from this.
+    &[data-hasmounted="true"] {
+      backdrop-filter: blur(4px) !important;
+    }
+  }
+}
+
+.pdf-preview-document {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: opacity 0.2s ease-in-out;
+  min-height: 100%;
+  position: relative;
+}
+
+.is-loading .pdf-preview-document {
+  background-color: #fff;
+  // Round the white loading fill so it matches the card / editor (the document
+  // itself is otherwise square; its pages carry their own radius once loaded).
+  border-radius: 0.375rem;
+}
+
+.pdf-preview-loading-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tt-gray-light-a-100);
+  backdrop-filter: blur(4px);
+  border-radius: 0.375rem;
+}
+
+.dark .pdf-preview-loading-overlay {
+  background-color: var(--tt-gray-dark-a-100);
+}
+
+.pdf-preview-page {
+  position: relative;
+}
+
+.pdf-preview-page:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+.pdf-preview-page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+// only on desktop
+@media (min-width: 769px) {
+  .react-pdf__Page {
+    min-width: max-content !important;
+    min-height: max-content !important;
+  }
+}
+
+.react-pdf__Page {
+  border-radius: var(--tt-radius-sm);
+  border: 1px solid var(--tt-gray-light-a-100);
+  opacity: var(--page-docx-opacity);
+  box-shadow:
+    0px 0.54px 1.49px 0px rgba(0, 0, 0, 0.02),
+    0px 1.5px 4.13px 0px rgba(0, 0, 0, 0.03);
+}
+
+.react-pdf__Page__canvas {
+  border-radius: var(--tt-radius-sm);
+}

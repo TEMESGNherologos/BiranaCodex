@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Logos Bible Study",
+      "hasCanvas": false,
+      "bodyTextLen": 8216,
+      "bodyTextHash": "6eccdedee9efea2ef759811c3f7c02772285c4479b761dfcaaa0cac22980bc09",
+      "bodyTextPrefix": "Skip to workspace Dashboard Library Search Bible Assistant Factb",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Logos Bible Study",
+      "hasCanvas": false,
+      "bodyTextLen": 7000,
+      "bodyTextHash": "4dc186bc11780fb9f8cf6030e052a8ac394a50e60313b314f185e7dca9f3f51d",
+      "bodyTextPrefix": "Skip to workspace KJV Jesus Christ Jesus Christ Topics Jesus Chr",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

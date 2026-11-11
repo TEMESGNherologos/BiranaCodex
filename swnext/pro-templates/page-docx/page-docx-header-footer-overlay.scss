@@ -1,0 +1,143 @@
+:root {
+  --page-zone-overlay-border-color: var(--tt-gray-light-a-100);
+  --page-zone-overlay-bg: var(--white);
+
+  --page-zone-tooltip-muted-color: var(--tt-gray-dark-a-400);
+
+  // a-200 keeps the contour very subtle so the dashed grid is a hint, not a frame
+  --tt-table-border-color: var(--tt-gray-light-a-200);
+}
+
+.dark {
+  --page-zone-overlay-border-color: var(--tt-gray-dark-a-50);
+  --page-zone-overlay-bg: var(--black);
+
+  --page-zone-tooltip-muted-color: var(--tt-gray-light-a-400);
+
+  // Because of the body of pages does not effected by the dark mode, the table border color is kept same as light mode.
+  --tt-table-border-color: var(--tt-gray-light-a-200);
+}
+
+.tiptap-page-zone-edit-overlay {
+  box-shadow: var(--tt-shadow-elevated-md);
+  padding: 0.125rem;
+  border-radius: var(--tt-radius-lg);
+  border: 1px solid var(--page-zone-overlay-border-color);
+  background-color: var(--page-zone-overlay-bg);
+}
+
+.tiptap-page-zone-edit-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+
+  .tiptap-page-zone-edit-tooltip-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .tiptap-page-zone-edit-tooltip-shortcut {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--page-zone-tooltip-muted-color);
+  }
+}
+
+/* ============================================
+   PAGE HEADER / FOOTER HOVER STATE
+   ============================================ */
+:root {
+  --tiptap-page-header-border-hovered: var(--tt-gray-light-a-300);
+}
+
+.dark {
+  --tiptap-page-header-border-hovered: var(--tt-gray-dark-a-300);
+}
+
+.tiptap-page-header[data-hovered="true"],
+.tiptap-page-footer[data-hovered="true"] {
+  background-color: rgba(56, 56, 56, 0.03) !important;
+}
+
+.tiptap-page-header[data-hovered="true"] {
+  border-bottom: 1px dashed var(--tiptap-page-header-border-hovered);
+}
+
+.tiptap-page-footer[data-hovered="true"] {
+  border-top: 1px dashed var(--tiptap-page-header-border-hovered);
+}
+
+/* The template marks the active zone the moment an overlay opens; Pages
+   (0.26.1) marks decorations rebuilt while their overlay stays open with
+   `data-editing`. Both must hide the static preview under the overlay. */
+.tiptap-page-header[data-page-docx-active-zone-decoration="true"] *,
+.tiptap-page-footer[data-page-docx-active-zone-decoration="true"] *,
+.tiptap-page-header[data-editing="true"] *,
+.tiptap-page-footer[data-editing="true"] * {
+  visibility: hidden !important;
+}
+
+/* ============================================
+   HEADER / FOOTER EDITOR OVERLAY
+   ============================================ */
+.tiptap-header-editor-overlay,
+.tiptap-footer-editor-overlay {
+  z-index: 50 !important;
+  background-color: var(--page-docx-bg-editor) !important;
+
+  table {
+    outline: none;
+    outline-offset: -1px;
+
+    td,
+    th {
+      outline: 1px dashed var(--tt-table-border-color);
+      outline-offset: -1px;
+    }
+  }
+}
+
+.tiptap-header-editor-overlay .tiptap-header-editor-container,
+.tiptap-footer-editor-overlay .tiptap-footer-editor-container {
+  background-color: transparent;
+}
+
+.tiptap-header-editor-overlay .tiptap-header-edit-toolbar {
+  background: linear-gradient(
+    to bottom,
+    var(--page-docx-bg-editor),
+    transparent
+  ) !important;
+}
+
+.tiptap-footer-editor-overlay .tiptap-footer-edit-toolbar {
+  background: linear-gradient(
+    to top,
+    var(--page-docx-bg-editor),
+    transparent
+  ) !important;
+}
+
+/* When both overlays are open, the one not holding the caret is dimmed so the
+   focused zone reads as the active edit target. The data attribute is set by
+   `usePageDocxOverlayFocus` in hooks/use-overlay-focus.ts. */
+[data-zone-state="unfocused"] .tiptap-header-edit-toolbar {
+  border-top: 2px solid var(--tt-brand-color-100);
+  transition: border-color 120ms ease-out;
+}
+
+[data-zone-state="unfocused"] .tiptap-footer-edit-toolbar {
+  border-bottom: 2px solid var(--tt-brand-color-100);
+  transition: border-color 120ms ease-out;
+}
+
+[data-zone-state="unfocused"]
+  .tiptap-header-edit-toolbar
+  .tiptap-header-edit-label,
+[data-zone-state="unfocused"]
+  .tiptap-footer-edit-toolbar
+  .tiptap-footer-edit-label {
+  background-color: var(--tt-brand-color-100);
+  color: var(--tt-brand-color-700);
+  transition: background-color 120ms ease-out;
+}

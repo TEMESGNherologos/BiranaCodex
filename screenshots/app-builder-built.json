@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Logos Bible Study",
+      "hasCanvas": false,
+      "bodyTextLen": 8037,
+      "bodyTextHash": "91704924b69981c560f58a927bd7815d71781c81571d44843a19c6d15fe8aaf7",
+      "bodyTextPrefix": "Skip to workspace Dashboard Library Search Bible Assistant Factb",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Logos Bible Study",
+      "hasCanvas": false,
+      "bodyTextLen": 7000,
+      "bodyTextHash": "4dc186bc11780fb9f8cf6030e052a8ac394a50e60313b314f185e7dca9f3f51d",
+      "bodyTextPrefix": "Skip to workspace KJV Jesus Christ Jesus Christ Topics Jesus Chr",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text changed (13706 -> 8037 chars, hash mismatch)",
+    "mobile: body text changed (8608 -> 7000 chars, hash mismatch)"
+  ]
+}
