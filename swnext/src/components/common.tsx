@@ -28,7 +28,14 @@ export function PopButton({ label, icon, items, className = 'tbtn', title }: { l
     {open && <Menu onClose={() => setOpen(false)} style={{ top: '100%', left: 0 }}>{items(() => setOpen(false))}</Menu>}
   </span>;
 }
-export const Spinner = () => <div className="empty">Loading…</div>;
+/** Opening-book mark used while the workspace or a panel is still coming in. */
+export function LoadingMark({ text = "Loading", fill = false }: { text?: string; fill?: boolean }) {
+  return <div className={"boot" + (fill ? " boot-fill" : "")} role="status" aria-live="polite">
+    <div className="boot-mark" aria-hidden="true"><span className="boot-cover" /><span className="boot-leaf" /></div>
+    <p className="boot-label">{text}<span className="boot-dots"><i /><i /><i /></span></p>
+  </div>;
+}
+export const Spinner = () => <LoadingMark />;
 export function useAsync<T>(fn: () => Promise<T>, deps: any[]): { data?: T; error?: string } {
   const [s, set] = useState<{ data?: T; error?: string }>({});
   useEffect(() => { let live = true; set({}); fn().then(d => live && set({ data: d })).catch(e => live && set({ error: String(e) })); return () => { live = false; }; }, deps); // eslint-disable-line

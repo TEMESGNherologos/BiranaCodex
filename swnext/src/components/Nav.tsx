@@ -12,7 +12,15 @@ type Anchor = { y: number };
 export default function Nav() {
   const s = useStore();
   const [anchor, setAnchor] = useState<Anchor>({ y: 80 });
-  const navW = s.collapsed ? 56 : 210;
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 760px)");
+    const apply = () => setNarrow(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  const navW = narrow ? 0 : s.collapsed ? 56 : 210;
   const click = (e: React.MouseEvent, f?: Flyout) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); setAnchor({ y: r.top }); if (f) s.setFlyout(f); else s.setFlyout(null); };
   const Btn = ({ icon, label, onClick, on, badge, fly }: { icon: React.ReactNode; label: string; onClick?: () => void; on?: boolean; badge?: string; fly?: Flyout }) =>
     <button className={'nav-btn' + (on ? ' on' : '')} title={label} aria-label={label} aria-haspopup={fly ? 'menu' : undefined} onClick={e => { click(e, fly); onClick?.(); }}>{icon}<span>{label}</span>{badge && <i className="badge">{badge}</i>}</button>;
@@ -21,10 +29,13 @@ export default function Nav() {
   const commentaries = LIBRARY.filter(r => r.type === 'Bible Commentary'), dicts = LIBRARY.filter(r => r.type === 'Encyclopedia'), studyBibles = LIBRARY.filter(r => r.type === 'Study Bible');
   const resList = (list: typeof LIBRARY) => <>{list.map(r => <button key={r.id} onClick={() => { openResource(r.id); s.setFlyout(null); }} style={{ opacity: r.installed ? 1 : .55 }}><Cover r={r} /><span style={{ whiteSpace: 'normal', maxWidth: 240 }}>{r.title}</span></button>)}</>;
   const top = Math.max(8, Math.min(anchor.y, Math.max(8, window.innerHeight - 220)));
-  const pos: React.CSSProperties = { position: 'fixed', left: navW + 6, top, maxHeight: window.innerHeight - top - 8 };
+  const pos: React.CSSProperties = narrow
+    ? { position: "fixed", left: 8, right: 8, top: 8, bottom: 108, maxHeight: "none", width: "auto" }
+    : { position: "fixed", left: navW + 6, top, maxHeight: window.innerHeight - top - 8 };
 
   return <nav className="nav" aria-label="Main">
     <GoBox collapsed={s.collapsed} />
+    <div className="nav-scroll">
     <div className="nav-list" role="menubar">
       <Btn icon={<LayoutDashboard size={I} />} label="Dashboard" on={active === 'home' && !s.flyout} onClick={() => s.setView('home')} />
       <Btn icon={<Library size={I} />} label="Library" on={s.flyout === 'library'} fly="library" />
@@ -36,11 +47,13 @@ export default function Nav() {
       <Btn icon={<NotebookPen size={I} />} label="Notes" on={active === 'pages'} badge="Local" onClick={() => openPages()} />
       <Btn icon={<Wrench size={I} />} label="Tools" on={s.flyout === 'tools'} fly="tools" />
       <div className="qa-head">Quick Actions</div>
+      <div className="qa">
       <Btn icon={<BookOpen size={I} />} label="Open a Commentary" fly="quick-commentary" />
       <Btn icon={<BookMarked size={I} />} label="Open a Study Bible" fly="quick-studybible" />
       <Btn icon={<LayoutPanelLeft size={I} />} label="Compare Bible Versions" onClick={() => openPanel('compare', 'Compare Bibles', { ref: s.lastRef })} />
       <Btn icon={<Library size={I} />} label="Open a Bible Dictionary" fly="quick-dictionary" />
       <Btn icon={<Sparkles size={I} />} label="Open Today's Devotional" onClick={() => openPanel('votd', 'Today')} />
+      </div>
     </div>
     <div className="nav-sp" />
     <div className="nav-bottom">
@@ -53,6 +66,7 @@ export default function Nav() {
       <button className="icon-btn" title="More options" aria-label="More options" onClick={e => click(e, 'more')}><MoreVertical size={18} /></button>
       <button className="icon-btn" title="Help Center" aria-label="Help Center" onClick={() => openPanel('help', 'Help')}><HelpCircle size={18} /></button>
       <button className="signin" onClick={() => s.setFlyout('signin')}>Sign in</button>
+    </div>
     </div>
     <button className="collapse-toggle" aria-label={s.collapsed ? 'Expand toolbar' : 'Collapse toolbar'} onClick={() => s.toggleCollapsed()}>{s.collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}</button>
 
@@ -68,7 +82,7 @@ export default function Nav() {
       <button onClick={() => openPanel('placeholder', 'Sermon Starter Guide', { what: 'Sermon Starter Guide', api: 'guides/sermon-starter' })}><Mic size={16} />Sermon Starter Guide</button>
       <button onClick={() => openPanel('placeholder', 'Topic Guide', { what: 'Topic Guide', api: 'guides/topic' })}><Compass size={16} />Topic Guide</button>
     </Menu>}
-    {s.flyout === 'tools' && <Menu onClose={() => s.setFlyout(null)} style={{ position: 'fixed', left: navW + 6, top: 8, maxHeight: window.innerHeight - 16 }}>
+    {s.flyout === 'tools' && <Menu onClose={() => s.setFlyout(null)} style={narrow ? pos : { position: 'fixed', left: navW + 6, top: 8, maxHeight: window.innerHeight - 16 }}>
       <div className="mh">Study</div>
       <button onClick={() => openPages()}><NotebookPen size={16} />Notes (Notion-style)</button>
       <button onClick={() => openComments()}><StickyNote size={16} />Passage comments</button>
@@ -92,7 +106,7 @@ export default function Nav() {
     {s.flyout === 'quick-dictionary' && <Menu onClose={() => s.setFlyout(null)} style={pos}><div className="mh">Dictionaries & encyclopedias</div>{resList(dicts)}</Menu>}
     {s.flyout === 'quick-studybible' && <Menu onClose={() => s.setFlyout(null)} style={pos}><div className="mh">Study Bibles</div>{resList(studyBibles)}<div className="empty" style={{ padding: 8, fontSize: 12 }}>Study Bibles are licensed; add yours through the backend adapter.</div></Menu>}
     {s.flyout === 'layouts' && <LayoutsMenu pos={pos} />}
-    {s.flyout === 'more' && <Menu onClose={() => s.setFlyout(null)} style={{ ...pos, top: undefined, bottom: 8 }}>
+    {s.flyout === 'more' && <Menu onClose={() => s.setFlyout(null)} style={narrow ? pos : { ...pos, top: undefined, bottom: 8 }}>
       <button onClick={() => { s.setSettings({ theme: s.settings.theme === 'dark' ? 'light' : 'dark' }); s.setFlyout(null); }}><Settings size={16} />Switch to {s.settings.theme === 'dark' ? 'light' : 'dark'} theme</button>
       <button onClick={() => openPanel('placeholder', 'Keyboard shortcuts', { what: 'Keyboard shortcuts', body: 'Enter in the Go box opens a passage, entity or search · Esc closes menus · Tab/Shift+Tab move through the toolbar.' })}><Keyboard size={16} />Keyboard shortcuts</button>
       <button onClick={() => openPanel('info', 'About & data sources', { about: true })}><Info size={16} />About & data sources</button>

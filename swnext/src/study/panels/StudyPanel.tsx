@@ -36,7 +36,7 @@ export default function StudyPanel({ tab }: { tab: Tab }) {
   const common = { project, update: up, verses: verses ?? [], tokens, dir } as const;
   return <div className="sw-study flex min-h-0 flex-1 flex-col">
     <div className="flex flex-none flex-wrap items-center gap-3 border-b px-4 py-2">
-      <div className="min-w-[200px] flex-1"><Input aria-label="Study title" value={project.title} onChange={e => up({ title: e.target.value })} className="h-8 border-transparent bg-transparent px-1 text-base font-semibold shadow-none hover:border-input" />
+      <div className="min-w-0 flex-1 basis-full sm:basis-auto sm:min-w-[200px]"><Input aria-label="Study title" value={project.title} onChange={e => up({ title: e.target.value })} className="h-8 border-transparent bg-transparent px-1 text-base font-semibold shadow-none hover:border-input" />
         <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-muted-foreground">{refLabel(pa)} · {pa.translation.toUpperCase()}
           <Button variant="ghost" size="sm" className="h-6 px-1.5 text-xs" onClick={() => setChange(pa)}><Pencil size={11} />Change passage</Button>
           <Button variant="ghost" size="sm" className="h-6 px-1.5 text-xs" onClick={() => openBible({ book: pa.book, ch: pa.ch, v: pa.v1 }, pa.translation, { newTile: true })}><ExternalLink size={11} />Open in Bible</Button></div></div>

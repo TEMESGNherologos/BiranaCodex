@@ -6,12 +6,13 @@ import Dashboard from './components/Dashboard';
 import Workspace from './components/Workspace';
 import LibraryFlyout from './components/LibraryFlyout';
 import { BRAND } from './config';
+import { LoadingMark } from './components/common';
 
 export default function App() {
   const [ready, setReady] = useState(false); const s = useStore();
   useEffect(() => { loadBooks().then(b => { setBooks(b); setReady(true); }); }, []);
   useEffect(() => { document.documentElement.dataset.theme = s.settings.theme; document.documentElement.classList.toggle('dark', s.settings.theme === 'dark'); document.title = BRAND.name; }, [s.settings.theme]);
-  if (!ready) return <div className="empty" style={{ paddingTop: 80 }}>Loading…</div>;
+  if (!ready) return <LoadingMark fill />;
   return <div className={'app' + (s.collapsed ? ' collapsed' : '')}>
     <Nav />
     <main className="main">{s.view === 'home' || !s.tiles.length ? <Dashboard /> : <Workspace />}</main>
