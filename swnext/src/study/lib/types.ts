@@ -15,6 +15,8 @@ export interface Project {
   markup: { tags: Tag[]; marks: Mark[] }; phrasing: PhraseLine[] | null; brackets: BracketNode[];
   arcs: ArcState; diagram: DiagramState; notes: string; mainPoint: string;
   sermon?: { title: string; applications: string[]; illustrations: string[]; questions: string[] };
+  /** Verse number → chiasm wing (A, B, X, B′). Saved with the study, not a sample text. */
+  lineation?: Record<string, string>;
 }
 export interface Book { id: string; name: string; short: string; div: string; ot: boolean; n: number; ch: number }
 export interface Token { i: number; v: number; text: string; key: string }

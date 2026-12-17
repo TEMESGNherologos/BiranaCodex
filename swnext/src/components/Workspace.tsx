@@ -1,5 +1,5 @@
 import { useRef, useState, Suspense, lazy } from 'react';
-import { X, Search, BookOpen, MessageCircleQuestion, BookCheck, StickyNote, Star, Compass, Map, Clock, LayoutPanelLeft, Info, HelpCircle, Sparkles, Wrench, Spline, FolderOpen, Languages, Share2, ListChecks, FileStack, FileText as FileTextIcon } from 'lucide-react';
+import { X, Search, BookOpen, MessageCircleQuestion, BookCheck, NotebookPen, Star, Compass, Map, Clock, LayoutPanelLeft, Info, HelpCircle, Sparkles, Wrench, Spline, FolderOpen, Languages, Share2, ListChecks, FileStack, FileText as FileTextIcon, Settings } from 'lucide-react';
 import { useStore, type Tab, type Tile } from '../store';
 import { Menu, Spinner } from './common';
 import { EXTENSION_PANELS } from '../panels/extensions';
@@ -17,8 +17,9 @@ const ListsPanel = lazy(() => import('../plans/ListsPanel'));
 const SimpleNotesPanel = lazy(() => import('../editors/SimpleNotesPanel'));
 const PagesPanel = lazy(() => import('../editors/PagesPanel'));
 const DocumentsPanel = lazy(() => import('../editors/DocumentsPanel'));
+const BookPanel = lazy(() => import('../readest/BookPanel'));
 
-const ICONS: Record<string, any> = { search: Search, assistant: MessageCircleQuestion, factbook: BookCheck, notes: StickyNote, favorites: Star, passage: Compass, atlas: Map, timeline: Clock, compare: LayoutPanelLeft, info: Info, help: HelpCircle, votd: Sparkles, placeholder: Wrench, wordstudy: Search, study: Spline, projects: FolderOpen, vocab: Languages, graph: Share2, lists: ListChecks, pages: FileStack, documents: FileTextIcon };
+const ICONS: Record<string, any> = { search: Search, assistant: MessageCircleQuestion, factbook: BookCheck, notes: NotebookPen, favorites: Star, passage: Compass, atlas: Map, timeline: Clock, compare: LayoutPanelLeft, info: Info, help: HelpCircle, votd: Sparkles, placeholder: Wrench, wordstudy: Search, study: Spline, projects: FolderOpen, vocab: Languages, graph: Share2, lists: ListChecks, pages: NotebookPen, documents: FileTextIcon, settings: Settings, tools: Wrench };
 function TabIcon({ t }: { t: Tab }) {
   if (t.icon === 'res') return <span className="tab-ic resic"><BookOpen size={11} /></span>;
   const I = ICONS[t.icon ?? t.kind] ?? BookOpen; return <span className="tab-ic"><I size={15} /></span>;
@@ -38,8 +39,9 @@ function PanelView({ tab }: { tab: Tab }) {
     {tab.kind === 'notes' && <SimpleNotesPanel tab={tab} />}
     {tab.kind === 'pages' && <PagesPanel tab={tab} />}
     {tab.kind === 'documents' && <DocumentsPanel tab={tab} />}
+    {tab.kind === 'ebook' && <BookPanel tab={tab} />}
     {EXTENSION_PANELS[tab.kind] && (() => { const Ext = EXTENSION_PANELS[tab.kind].component; return <Ext tab={tab} /> })()}
-    {!['search', 'reader', 'assistant', 'factbook', 'study', 'projects', 'vocab', 'graph', 'lists', 'notes', 'pages', 'documents'].includes(tab.kind) && !EXTENSION_PANELS[tab.kind] && <Misc tab={tab} />}
+    {!['search', 'reader', 'assistant', 'factbook', 'study', 'projects', 'vocab', 'graph', 'lists', 'notes', 'pages', 'documents', 'ebook'].includes(tab.kind) && !EXTENSION_PANELS[tab.kind] && <Misc tab={tab} />}
   </Suspense>;
 }
 

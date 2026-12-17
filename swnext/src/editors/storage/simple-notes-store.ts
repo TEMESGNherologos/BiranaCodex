@@ -2,6 +2,8 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
+import type { NoteProp } from "../note-props"
+
 export interface NoteRef { book: string; ch: number; v?: number }
 export type CommentWhere = "bible" | "ebook" | "anywhere"
 export interface SimpleNote {
@@ -9,15 +11,18 @@ export interface SimpleNote {
   ref?: NoteRef; v2?: number; quote?: string; label?: string
   /** Place this comment is attached to, e.g. "kjv:John.3" or "factbook:person:jesus_905". */
   anchorKey?: string; resId?: string; where?: CommentWhere
+  folder?: string; props?: NoteProp[]; markdown?: string; diagram?: string
   pinned: boolean; created: number; updated: number
 }
 
 interface State {
   notes: SimpleNote[]
+  folders: string[]
   migrated: boolean
   create: (init?: Partial<SimpleNote>) => string
   update: (id: string, patch: Partial<SimpleNote>) => void
   remove: (id: string) => void
+  addFolder: (name: string) => void
   importLegacy: (list: { title: string; body: string; ref?: NoteRef; created: number; updated: number }[]) => void
 }
 const esc = (s: string) => s.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">")
@@ -44,9 +49,10 @@ export function commentedVerses(notes: SimpleNote[], anchorKey: string): number[
 }
 
 export const useSimpleNotes = create<State>()(persist((set, get) => ({
-  notes: [], migrated: false,
-  create: init => { const now = Date.now(); const n: SimpleNote = { id: crypto.randomUUID(), title: "Untitled comment", html: "<p></p>", text: "", tags: [], pinned: false, created: now, updated: now, ...init }; set(s => ({ notes: [n, ...s.notes] })); return n.id },
+  notes: [], folders: [], migrated: false,
+  create: init => { const now = Date.now(); const n: SimpleNote = { id: crypto.randomUUID(), title: "Untitled", html: "<p></p>", text: "", tags: [], props: [], pinned: false, created: now, updated: now, ...init }; set(s => ({ notes: [n, ...s.notes] })); return n.id },
   update: (id, patch) => set(s => ({ notes: s.notes.map(n => n.id === id ? { ...n, ...patch, updated: Date.now() } : n) })),
   remove: id => set(s => ({ notes: s.notes.filter(n => n.id !== id) })),
-  importLegacy: list => { if (get().migrated) return; set(s => ({ migrated: true, notes: [...list.map(l => ({ id: crypto.randomUUID(), title: l.title || "Untitled comment", html: textToHtml(l.body), text: l.body, tags: [], ref: l.ref, anchorKey: l.ref ? `kjv:${l.ref.book}.${l.ref.ch}` : undefined, where: l.ref ? "bible" as const : "anywhere" as const, pinned: false, created: l.created, updated: l.updated })), ...s.notes] })) },
+  addFolder: name => set(s => { const folders = s.folders ?? []; return { folders: folders.includes(name) ? folders : [...folders, name] } }),
+  importLegacy: list => { if (get().migrated) return; set(s => ({ migrated: true, notes: [...list.map(l => ({ id: crypto.randomUUID(), title: l.title || "Untitled", html: textToHtml(l.body), text: l.body, tags: [], props: [], ref: l.ref, anchorKey: l.ref ? `kjv:${l.ref.book}.${l.ref.ch}` : undefined, where: l.ref ? "bible" as const : "anywhere" as const, pinned: false, created: l.created, updated: l.updated })), ...s.notes] })) },
 }), { name: "sw-simple-notes-v1" }))

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { LayoutDashboard, Library, Search, BookMarked, MessageCircleQuestion, BookCheck, Compass, StickyNote, Grid3x3, Store, LayoutPanelLeft, XSquare, MoreVertical, HelpCircle, ChevronLeft, ChevronRight, Plus, Trash2, Star, Clock, Map, History, Settings, Keyboard, Info, Sparkles, BookOpen, Image, GraduationCap, Mic, Scissors, Spline, Languages, Share2, ListChecks, FileText } from 'lucide-react';
+import { LayoutDashboard, Library, Search, BookMarked, MessageCircleQuestion, BookCheck, Compass, NotebookPen, StickyNote, Wrench, Store, LayoutPanelLeft, XSquare, MoreVertical, HelpCircle, ChevronLeft, ChevronRight, Plus, Trash2, Star, Clock, Map, History, Settings, Keyboard, Info, Sparkles, BookOpen, Image, GraduationCap, Mic, Scissors, Spline, Languages, Share2, ListChecks, FileText } from 'lucide-react';
 import { useStore, type Flyout } from '../store';
 import { BRAND } from '../config';
 import { LIBRARY } from '../data/catalog';
 import { loadFactbook, parseRef, fmtRef, type Factbook } from '../lib/data';
-import { openBible, openFactbook, openSearch, openAssistant, openPanel, openResource, openProjects, openPages, openDocuments, openComments } from '../lib/open';
+import { openBible, openFactbook, openSearch, openAssistant, openPanel, openResource, openProjects, openPages, openDocuments, openComments, openSettings } from '../lib/open';
 import { Menu, Cover } from './common';
 import { EXTENSION_PANELS } from '../panels/extensions';
 
@@ -20,7 +20,8 @@ export default function Nav() {
   const I = 20;
   const commentaries = LIBRARY.filter(r => r.type === 'Bible Commentary'), dicts = LIBRARY.filter(r => r.type === 'Encyclopedia'), studyBibles = LIBRARY.filter(r => r.type === 'Study Bible');
   const resList = (list: typeof LIBRARY) => <>{list.map(r => <button key={r.id} onClick={() => { openResource(r.id); s.setFlyout(null); }} style={{ opacity: r.installed ? 1 : .55 }}><Cover r={r} /><span style={{ whiteSpace: 'normal', maxWidth: 240 }}>{r.title}</span></button>)}</>;
-  const pos: React.CSSProperties = { position: 'fixed', left: navW + 6, top: Math.min(anchor.y, window.innerHeight - 340) };
+  const top = Math.max(8, Math.min(anchor.y, Math.max(8, window.innerHeight - 220)));
+  const pos: React.CSSProperties = { position: 'fixed', left: navW + 6, top, maxHeight: window.innerHeight - top - 8 };
 
   return <nav className="nav" aria-label="Main">
     <GoBox collapsed={s.collapsed} />
@@ -32,8 +33,8 @@ export default function Nav() {
       <Btn icon={<MessageCircleQuestion size={I} />} label="Study Assistant" on={active === 'assistant'} onClick={() => openAssistant()} />
       <Btn icon={<BookCheck size={I} />} label="Factbook" on={active === 'factbook'} onClick={() => openFactbook({ type: 'person', id: 'jesus_905' })} />
       <Btn icon={<Compass size={I} />} label="Guided study" on={s.flyout === 'guided'} fly="guided" />
-      <Btn icon={<StickyNote size={I} />} label="Notes" on={active === 'pages'} badge="Local" onClick={() => openPages()} />
-      <Btn icon={<Grid3x3 size={I} />} label="Tools" on={s.flyout === 'tools'} fly="tools" />
+      <Btn icon={<NotebookPen size={I} />} label="Notes" on={active === 'pages'} badge="Local" onClick={() => openPages()} />
+      <Btn icon={<Wrench size={I} />} label="Tools" on={s.flyout === 'tools'} fly="tools" />
       <div className="qa-head">Quick Actions</div>
       <Btn icon={<BookOpen size={I} />} label="Open a Commentary" fly="quick-commentary" />
       <Btn icon={<BookMarked size={I} />} label="Open a Study Bible" fly="quick-studybible" />
@@ -43,6 +44,7 @@ export default function Nav() {
     </div>
     <div className="nav-sp" />
     <div className="nav-bottom">
+      <Btn icon={<Settings size={I} />} label="Settings" on={active === 'settings'} onClick={() => openSettings()} />
       <Btn icon={<Store size={I} />} label="Store" onClick={() => { s.setFlyout('library'); }} />
       <Btn icon={<LayoutPanelLeft size={I} />} label="Layouts" fly="layouts" on={s.flyout === 'layouts'} />
       <Btn icon={<XSquare size={I} />} label="Close all tabs" onClick={() => s.closeAll()} />
@@ -66,9 +68,9 @@ export default function Nav() {
       <button onClick={() => openPanel('placeholder', 'Sermon Starter Guide', { what: 'Sermon Starter Guide', api: 'guides/sermon-starter' })}><Mic size={16} />Sermon Starter Guide</button>
       <button onClick={() => openPanel('placeholder', 'Topic Guide', { what: 'Topic Guide', api: 'guides/topic' })}><Compass size={16} />Topic Guide</button>
     </Menu>}
-    {s.flyout === 'tools' && <Menu onClose={() => s.setFlyout(null)} style={pos}>
+    {s.flyout === 'tools' && <Menu onClose={() => s.setFlyout(null)} style={{ position: 'fixed', left: navW + 6, top: 8, maxHeight: window.innerHeight - 16 }}>
       <div className="mh">Study</div>
-      <button onClick={() => openPages()}><StickyNote size={16} />Notes (Notion-style)</button>
+      <button onClick={() => openPages()}><NotebookPen size={16} />Notes (Notion-style)</button>
       <button onClick={() => openComments()}><StickyNote size={16} />Passage comments</button>
       <button onClick={() => openDocuments()}><FileText size={16} />Exegesis (SBL, Chicago, Harvard)</button>
       <button onClick={() => openProjects()}><Spline size={16} />Study Projects</button>

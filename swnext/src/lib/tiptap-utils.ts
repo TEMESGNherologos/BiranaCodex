@@ -379,39 +379,57 @@ export function selectionWithinConvertibleTypes(
 }
 
 /**
- * Handles image upload with progress tracking and abort capability
- * @param file The file to upload
- * @param onProgress Optional callback for tracking upload progress
- * @param abortSignal Optional AbortSignal for cancelling the upload
- * @returns Promise resolving to the URL of the uploaded image
+ * Reads an image file and returns a data URL the editor can render immediately.
+ * Large photos are scaled down so the note stays a single file.
  */
 export const handleImageUpload = async (
   file: File,
   onProgress?: (event: { progress: number }) => void,
   abortSignal?: AbortSignal
 ): Promise<string> => {
-  // Validate file
-  if (!file) {
-    throw new Error("No file provided")
-  }
-
+  if (!file) throw new Error("No file provided")
+  if (!file.type.startsWith("image/")) throw new Error("Choose an image file")
   if (file.size > MAX_FILE_SIZE) {
-    throw new Error(
-      `File size exceeds maximum allowed (${MAX_FILE_SIZE / (1024 * 1024)}MB)`
-    )
+    throw new Error(`File size exceeds maximum allowed (${MAX_FILE_SIZE / (1024 * 1024)}MB)`)
   }
+  if (abortSignal?.aborted) throw new Error("Upload cancelled")
+  onProgress?.({ progress: 20 })
+  const url = await readImageFile(file)
+  if (abortSignal?.aborted) throw new Error("Upload cancelled")
+  onProgress?.({ progress: 100 })
+  return url
+}
 
-  // For demo/testing: Simulate upload progress. In production, replace the following code
-  // with your own upload implementation.
-  for (let progress = 0; progress <= 100; progress += 10) {
-    if (abortSignal?.aborted) {
-      throw new Error("Upload cancelled")
+function readAsDataUrl(file: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error ?? new Error("Could not read that image"))
+    reader.readAsDataURL(file)
+  })
+}
+
+function readImageFile(file: File): Promise<string> {
+  if (file.type === "image/gif" || file.type === "image/svg+xml") return readAsDataUrl(file)
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      const max = 1600
+      const scale = Math.min(1, max / Math.max(img.width, img.height, 1))
+      const canvas = document.createElement("canvas")
+      canvas.width = Math.max(1, Math.round(img.width * scale))
+      canvas.height = Math.max(1, Math.round(img.height * scale))
+      const ctx = canvas.getContext("2d")
+      if (!ctx) { URL.revokeObjectURL(objectUrl); readAsDataUrl(file).then(resolve, reject); return }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+      URL.revokeObjectURL(objectUrl)
+      const type = file.type === "image/png" || file.type === "image/webp" ? file.type : "image/jpeg"
+      resolve(canvas.toDataURL(type, 0.86))
     }
-    await new Promise((resolve) => setTimeout(resolve, 500))
-    onProgress?.({ progress })
-  }
-
-  return "/images/tiptap-ui-placeholder-image.jpg"
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); readAsDataUrl(file).then(resolve, reject) }
+    img.src = objectUrl
+  })
 }
 
 type ProtocolOptions = {

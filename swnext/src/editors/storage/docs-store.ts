@@ -5,7 +5,7 @@ import { createStore, get as idbGet, set as idbSet, del as idbDel, entries as id
 
 export interface DocSettings { size: "A4" | "Letter" | "Legal"; orientation: "portrait" | "landscape"; marginMm: number; font: string; header: string; footer: string; pageNumbers: boolean; zoom: number; citeStyle?: "SBL" | "Chicago" | "Harvard" }
 export interface DocVersion { id: string; at: number; label: string; json: unknown; words: number }
-export interface DocRecord { id: string; title: string; json: unknown; settings: DocSettings; versions: DocVersion[]; created: number; updated: number; words: number }
+export interface DocRecord { id: string; title: string; json: unknown; settings: DocSettings; versions: DocVersion[]; created: number; updated: number; words: number; markdown?: string }
 export type DocMeta = Pick<DocRecord, "id" | "title" | "created" | "updated" | "words">
 export const DEFAULT_SETTINGS: DocSettings = { size: "A4", orientation: "portrait", marginMm: 25, font: "Georgia, 'Times New Roman', serif", header: "", footer: "", pageNumbers: true, zoom: 100, citeStyle: "SBL" }
 export const PAGE_MM: Record<DocSettings["size"], [number, number]> = { A4: [210, 297], Letter: [215.9, 279.4], Legal: [215.9, 355.6] }

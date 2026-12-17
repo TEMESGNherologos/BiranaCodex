@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { EditorContent, EditorContext, useEditor } from "@tiptap/react"
 import type { Editor } from "@tiptap/react"
 import { StarterKit } from "@tiptap/starter-kit"
+import { MermaidCodeBlock } from "@/editors/mermaid-code"
 import { TextStyleKit } from "@tiptap/extension-text-style"
 import { TextAlign } from "@tiptap/extension-text-align"
 import { Highlight } from "@tiptap/extension-highlight"
@@ -10,6 +11,7 @@ import { Subscript } from "@tiptap/extension-subscript"
 import { Superscript } from "@tiptap/extension-superscript"
 import { TaskList, TaskItem } from "@tiptap/extension-list"
 import { Image } from "@tiptap/extension-image"
+import { noteMarkdown, TemplateButton } from "@/editors/templates"
 import { Typography } from "@tiptap/extension-typography"
 import { CharacterCount, Selection } from "@tiptap/extensions"
 import { Download, FileText, History, ListTree, Minus, Printer, Quote, Settings2, SeparatorHorizontal, Table2, Trash2 } from "lucide-react"
@@ -51,6 +53,7 @@ import "@/editors/editors.scss"
 import { PageBreak } from "./PageBreak"
 import { download, safeName, toDocxBlob, toHtmlFile, toMarkdown } from "./export"
 import { PAGE_MM, type DocRecord, type DocSettings, type DocVersion } from "../storage/docs-store"
+import { useSidebar } from "../sidebars"
 
 const MM = 3.7795
 const FONTS = [["Georgia (serif)", "Georgia, 'Times New Roman', serif"], ["Times New Roman", "'Times New Roman', Times, serif"], ["Calibri / Sans", "Calibri, 'Segoe UI', Arial, sans-serif"], ["Arial", "Arial, Helvetica, sans-serif"], ["Courier", "'Courier New', monospace"]] as const
@@ -59,7 +62,9 @@ const headingsOf = (editor: Editor): Heading[] => { const out: Heading[] = []; e
 const cssStr = (s: string) => `"${s.replace(/["\\\n]/g, " ")}"`
 
 export function DocumentEditor({ rec, onChange }: { rec: DocRecord; onChange: (patch: Partial<DocRecord>) => void }) {
-  const [outline, setOutline] = useState<Heading[]>([]); const [side, setSide] = useState<"outline" | "versions" | null>("outline"); const [words, setWords] = useState(rec.words); const [label, setLabel] = useState("")
+  const [outline, setOutline] = useState<Heading[]>([]); const [versionsOn, setVersionsOn] = useState(false); const [words, setWords] = useState(rec.words); const [label, setLabel] = useState("")
+  const outlineBar = useSidebar("outline")
+  const side = versionsOn ? "versions" : outlineBar.open ? "outline" : null
   const s = rec.settings; const set = (p: Partial<DocSettings>) => onChange({ settings: { ...s, ...p } })
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const editor = useEditor({
@@ -67,14 +72,14 @@ export function DocumentEditor({ rec, onChange }: { rec: DocRecord; onChange: (p
     content: rec.json as any,
     editorProps: { attributes: { class: "sw-doc-content", "aria-label": "Document body" } },
     extensions: [
-      StarterKit.configure({ horizontalRule: false, link: { openOnClick: false } }), HorizontalRule, TextStyleKit, TextAlign.configure({ types: ["heading", "paragraph"] }),
-      Highlight.configure({ multicolor: true }), Subscript, Superscript, TaskList, TaskItem.configure({ nested: true }), Image, Typography, Selection, Indent,
+      StarterKit.configure({ codeBlock: false, horizontalRule: false, link: { openOnClick: false } }), MermaidCodeBlock, HorizontalRule, TextStyleKit, TextAlign.configure({ types: ["heading", "paragraph"] }),
+      Highlight.configure({ multicolor: true }), Subscript, Superscript, TaskList, TaskItem.configure({ nested: true }), Image.configure({ allowBase64: true }), Typography, Selection, Indent,
       TableKit.configure({ table: { resizable: true, cellMinWidth: 80 } }), CharacterCount, PageBreak,
       ImageUploadNode.configure({ accept: "image/*", maxSize: MAX_FILE_SIZE, limit: 3, upload: handleImageUpload, onError: e => console.error("Upload failed:", e) }),
     ],
     onUpdate: ({ editor }) => {
       setOutline(headingsOf(editor)); const w = editor.storage.characterCount.words(); setWords(w)
-      clearTimeout(timer.current); timer.current = setTimeout(() => onChange({ json: editor.getJSON(), words: w }), 600)
+      clearTimeout(timer.current); timer.current = setTimeout(() => onChange({ json: editor.getJSON(), words: w, markdown: noteMarkdown(rec.title, [], [], toMarkdown(editor.getJSON())) }), 600)
     },
   })
   useEffect(() => { if (editor) setOutline(headingsOf(editor)) }, [editor])
@@ -106,7 +111,7 @@ export function DocumentEditor({ rec, onChange }: { rec: DocRecord; onChange: (p
         <ToolbarGroup><MarkButton type="bold" /><MarkButton type="italic" /><MarkButton type="underline" /><MarkButton type="strike" /><MarkButton type="superscript" /><MarkButton type="subscript" /><ColorTextPopover /><ColorHighlightPopover /><LinkPopover /></ToolbarGroup><ToolbarSeparator />
         <ToolbarGroup><TextAlignButton align="left" /><TextAlignButton align="center" /><TextAlignButton align="right" /><TextAlignButton align="justify" /><LineSpacingDropdownMenu /></ToolbarGroup><ToolbarSeparator />
         <ToolbarGroup><ListDropdownMenu types={["bulletList", "orderedList", "taskList"]} /><IndentButton action="outdent" /><IndentButton action="indent" /></ToolbarGroup><ToolbarSeparator />
-        <ToolbarGroup><ImageUploadButton text="" />
+        <ToolbarGroup><ImageUploadButton text="" /><TemplateButton />
           <Btn title="Insert table (3 × 3)" onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><Table2 size={16} /></Btn>
           <Btn title="Horizontal rule" onClick={() => editor.chain().focus().setHorizontalRule().run()}><Minus size={16} /></Btn>
           <Btn title="Page break (Ctrl/Cmd+Enter)" onClick={() => editor.chain().focus().setPageBreak().run()}><SeparatorHorizontal size={16} /></Btn>
@@ -122,8 +127,8 @@ export function DocumentEditor({ rec, onChange }: { rec: DocRecord; onChange: (p
             <label><input type="checkbox" checked={s.pageNumbers} onChange={e => set({ pageNumbers: e.target.checked })} /> Page numbers</label>
             <label>Zoom <input type="range" min={60} max={160} step={10} value={s.zoom} onChange={e => set({ zoom: +e.target.value })} /> {s.zoom}%</label>
             <small style={{ color: "var(--muted)" }}>Header, footer and page numbers appear when printing / saving as PDF (Chromium-based browsers) and in DOCX export.</small></div>} />
-          <Btn title="Outline" on={side === "outline"} onClick={() => setSide(side === "outline" ? null : "outline")}><ListTree size={16} /></Btn>
-          <Btn title="Version history" on={side === "versions"} onClick={() => setSide(side === "versions" ? null : "versions")}><History size={16} /></Btn>
+          <Btn title={outlineBar.open ? "Hide outline" : "Show outline"} on={side === "outline"} onClick={() => { if (side === "outline") outlineBar.setOpen(false); else { setVersionsOn(false); outlineBar.setOpen(true) } }}><ListTree size={16} /></Btn>
+          <Btn title="Version history" on={side === "versions"} onClick={() => setVersionsOn(v => !v)}><History size={16} /></Btn>
           <PopButton className="sw-docbtn" icon={<Download size={16} />} label="Export" title="Export" items={close => <>{([["docx", "Word document (.docx)"], ["md", "Markdown (.md)"], ["html", "Web page (.html)"], ["txt", "Plain text (.txt)"]] as const).map(([k, l]) => <button key={k} onClick={() => { close(); exportAs(k) }}><FileText size={14} />{l}</button>)}</>} />
           <Btn title="Print / save as PDF" onClick={() => window.print()}><Printer size={16} /></Btn></ToolbarGroup>
       </Toolbar>

@@ -10,17 +10,18 @@ import type { Passage, Project } from '../lib/types';
 
 export default function ProjectsPanel({ tab }: { tab: Tab }) {
   const { projects, removeProject, duplicateProject, importProject } = useStore();
-  const [open, setOpen] = useState(!!tab.props.new); const [title, setTitle] = useState(''); const [q, setQ] = useState(''); const file = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(!!tab.props.new); const [title, setTitle] = useState(''); const [q, setQ] = useState(''); const [importError, setImportError] = useState(''); const file = useRef<HTMLInputElement>(null);
   const [passage, setPassage] = useState<Passage>({ book: 'Rom', ch: 1, v1: 16, v2: 17, translation: 'kjv' });
   useEffect(() => { if (tab.props.new) setOpen(true); }, [tab.props.new]);
   const list = projects.filter(p => !q || (p.title + refLabel(p.passage)).toLowerCase().includes(q.toLowerCase()));
   const exportP = (p: Project) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' })); a.download = `${p.title.replace(/\W+/g, '-')}.study.json`; a.click(); };
   return <div className="sw-study min-h-0 flex-1 overflow-auto p-5">
     <div className="mb-4 flex flex-wrap items-end gap-3">
-      <div><h1 className="text-xl font-bold">Study projects</h1><p className="text-sm text-muted-foreground">Read → Markup → Phrasing → Brackets → Diagram → Arc → Notes. Saved in this browser.</p></div>
+      <div><h1 className="text-xl font-bold">Study projects</h1><p className="text-sm text-muted-foreground">Read, mark up, and phrase the passage. Visuals draws that same text — outline, mind map, board, tasks, and a second translation.</p></div>
       <div className="ml-auto flex gap-2"><Input placeholder="Search studies" className="w-44" value={q} onChange={e => setQ(e.target.value)} />
-        <input ref={file} type="file" accept="application/json" hidden onChange={async e => { const f = e.target.files?.[0]; if (!f) return; try { openStudy(importProject(JSON.parse(await f.text()))); } catch { alert('Not a study export.'); } e.target.value = ''; }} />
+        <input ref={file} type="file" accept="application/json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { const id = importProject(JSON.parse(await f.text())); if (!id) { setImportError("That file has no passage, so it was not imported."); return; } setImportError(""); openStudy(id); } catch { setImportError("That file is not a study export."); } }} />
         <Button variant="outline" onClick={() => file.current?.click()}><Upload size={15} />Import</Button><Button onClick={() => setOpen(true)}><Plus size={15} />New study</Button></div></div>
+    {importError ? <p className="mb-3 text-sm text-destructive">{importError}</p> : null}
     {!projects.length ? <Card className="grid place-items-center gap-3 p-10 text-center"><h2 className="text-lg font-semibold">Start your first study</h2><p className="max-w-md text-sm text-muted-foreground">Pick a passage such as Romans 1:16–17, or select verses in any Bible tab and choose <em>Start study</em>.</p><Button onClick={() => setOpen(true)}><Plus size={15} />New study</Button></Card> :
       <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))' }}>{list.map(p => <Card key={p.id} className="group flex flex-col gap-2 p-4 transition-shadow hover:shadow-md">
         <button className="block text-left" onClick={() => openStudy(p.id)}><h3 className="truncate font-semibold group-hover:text-primary">{p.title}</h3><div className="text-sm text-muted-foreground">{refLabel(p.passage)} · {p.passage.translation.toUpperCase()}</div></button>

@@ -5,12 +5,14 @@ import { LIBRARY, BIBLES } from '../data/catalog';
 import { loadBible, loadFactbook, loadXref, loadBooks, parseRef, fmtRef, fmtVid, fromVid, vid, plain, yearLabel, booksSync, bookById, type Ref } from '../lib/data';
 import { useAsync, Spinner, Cover } from '../components/common';
 import { openBible, openFactbook, openSearch, openPanel, openAssistant, startStudy } from '../lib/open';
+import { SIDEBAR_DEFAULTS } from '../editors/sidebars';
 
 import WordStudyPanel from '../orig/WordStudyPanel';
 import AtlasPanel from '../study/panels/AtlasPanel';
 import TimelinePanel from '../study/panels/TimelinePanel';
 
 export default function Misc({ tab }: { tab: Tab }) {
+  if (tab.kind === 'settings') return <SettingsPanel />;
   const ready = useAsync(loadBooks, []); if (!ready.data) return <Spinner />;
   switch (tab.kind) {
     case 'favorites': return <Favorites />;
@@ -22,11 +24,48 @@ export default function Misc({ tab }: { tab: Tab }) {
     case 'votd': return <Votd />;
     case 'info': return <InfoPanel about={!!tab.props.about} />;
     case 'help': return <Help />;
+    case 'settings': return <SettingsPanel />;
     default: return <Placeholder tab={tab} />;
   }
 }
 const Bar = ({ children }: { children: React.ReactNode }) => <div className="ptool">{children}</div>;
 const dim: React.CSSProperties = { color: 'var(--muted)' };
+
+function SettingsPanel() {
+  const s = useStore();
+  const set = s.setSettings;
+  const side = { ...SIDEBAR_DEFAULTS, ...s.settings.sidebars };
+  const row = (label: string, on: boolean, flip: (v: boolean) => void) => (
+    <label style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 0', borderBottom: '1px solid var(--line)' }}>
+      <input type="checkbox" checked={on} onChange={e => flip(e.target.checked)} />
+      <span>{label}</span>
+    </label>
+  );
+  return <div className="pbody" style={{ maxWidth: 640 }}>
+    <h2>Settings</h2>
+    <p style={dim}>These apply across the app, not to one note.</p>
+    <h3>Appearance</h3>
+    <div style={{ display: 'flex', gap: 8 }}>
+      <button className={'btn sm' + (s.settings.theme === 'light' ? '' : ' ghost')} onClick={() => set({ theme: 'light' })}>Light</button>
+      <button className={'btn sm' + (s.settings.theme === 'dark' ? '' : ' ghost')} onClick={() => set({ theme: 'dark' })}>Dark</button>
+    </div>
+    <h3>Bible reading</h3>
+    <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>Text size
+      <input type="range" min={12} max={30} value={s.settings.fontSize} aria-label="Bible text size" onChange={e => set({ fontSize: Number(e.target.value) })} />
+      <b>{s.settings.fontSize}px</b>
+    </label>
+    {row('Verse numbers', s.settings.verseNumbers, v => set({ verseNumbers: v }))}
+    {row('One verse per line', s.settings.onePerLine, v => set({ onePerLine: v }))}
+    {row('Factbook links in the text', s.settings.entityLinks, v => set({ entityLinks: v }))}
+    {row('Morphology colours', s.settings.morphColors, v => set({ morphColors: v }))}
+    {row('Interlinear glosses', s.settings.interlinear, v => set({ interlinear: v }))}
+    <h3>Sidebars</h3>
+    {row('Passage comment list', side.comments, v => set({ sidebars: { ...side, comments: v } }))}
+    {row('Note list', side.notes, v => set({ sidebars: { ...side, notes: v } }))}
+    {row('Exegesis document list', side.documents, v => set({ sidebars: { ...side, documents: v } }))}
+    {row('Outline', side.outline, v => set({ sidebars: { ...side, outline: v } }))}
+  </div>;
+}
 
 /* ------------------------------------------------------------ Favorites */
 function Favorites() {

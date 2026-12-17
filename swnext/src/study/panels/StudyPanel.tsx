@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Highlighter, AlignLeft, Brackets, Network, Spline, StickyNote, Pencil, ExternalLink, ListTree } from 'lucide-react';
+import { BookOpen, Highlighter, AlignLeft, Brackets, Network, Spline, StickyNote, Pencil, ExternalLink, ListTree, Shapes } from 'lucide-react';
 import { useStore, type Tab } from '@/store';
 import { passageVerses, tokenize, refLabel, TRANSLATIONS } from '../lib/text';
 import type { Passage } from '../lib/types';
@@ -12,17 +12,20 @@ import BracketsModule from '../modules/brackets';
 import ArcingModule from '../modules/arcing';
 import NotesModule from '../modules/notes';
 import OutlineModule from '../modules/outline';
+import VisualsModule from '../modules/visuals';
 import { openBible } from '@/lib/open';
+import { normalizeProject } from '../lib/project';
+import { DeskBoundary } from '../ui/boundary';
 const DiagramModule = lazy(() => import('../modules/diagram'));
 
 const TABS = [
   { id: 'read', label: <><BookOpen size={14} />Read</> }, { id: 'markup', label: <><Highlighter size={14} />Markup</> }, { id: 'phrasing', label: <><AlignLeft size={14} />Phrasing</> },
-  { id: 'brackets', label: <><Brackets size={14} />Brackets</> }, { id: 'diagram', label: <><Network size={14} />Diagram</> }, { id: 'arc', label: <><Spline size={14} />Arc</> }, { id: 'outline', label: <><ListTree size={14} />Outline</> }, { id: 'notes', label: <><StickyNote size={14} />Notes</> },
+  { id: 'brackets', label: <><Brackets size={14} />Brackets</> }, { id: 'diagram', label: <><Network size={14} />Diagram</> }, { id: 'arc', label: <><Spline size={14} />Arc</> }, { id: 'outline', label: <><ListTree size={14} />Outline</> }, { id: 'visuals', label: <><Shapes size={14} />Visuals</> }, { id: 'notes', label: <><StickyNote size={14} />Notes</> },
 ] as const;
 type TabId = (typeof TABS)[number]['id'];
 
 export default function StudyPanel({ tab }: { tab: Tab }) {
-  const project = useStore(s => s.projects.find(p => p.id === tab.props.projectId)); const updateProject = useStore(s => s.updateProject); const updateTab = useStore(s => s.updateTab);
+  const stored = useStore(s => s.projects.find(p => p.id === tab.props.projectId)); const project = stored ? normalizeProject(stored) : null; const updateProject = useStore(s => s.updateProject); const updateTab = useStore(s => s.updateTab);
   const sub: TabId = tab.props.sub ?? 'read'; const [verses, setVerses] = useState<{ v: number; text: string }[] | null>(null); const [change, setChange] = useState<Passage | null>(null);
   const pa = project?.passage; const key = pa ? `${pa.translation}.${pa.book}.${pa.ch}.${pa.v1}.${pa.v2}` : '';
   useEffect(() => { if (pa) { setVerses(null); passageVerses(pa.translation, pa.book, pa.ch, pa.v1, pa.v2).then(setVerses); } }, [key]); // eslint-disable-line
@@ -41,12 +44,12 @@ export default function StudyPanel({ tab }: { tab: Tab }) {
     <div className="min-h-0 flex-1 overflow-auto p-4">
       {!verses ? <div className="p-6 text-muted-foreground">Loading passage…</div> : !verses.length ? <div className="p-6 text-muted-foreground">No text for this passage in {pa.translation.toUpperCase()}. Use Change passage.</div> : <>
         {sub === 'read' && <div className="mx-auto max-w-2xl" dir={dir}><h2 className="mb-3 font-serif text-xl font-bold">{refLabel(pa)}</h2><p className={'font-serif leading-8 ' + (dir === 'rtl' ? 'text-xl' : 'text-[1.1rem]')}>{verses.map(v => <span key={v.v}><sup className="mr-1 font-sans text-[0.65rem] font-semibold text-primary">{v.v}</sup>{v.text} </span>)}</p>
-          <p className="mt-6 text-sm text-muted-foreground">Continue with <b>Markup</b> to observe, then <b>Phrasing</b>, <b>Brackets</b>, <b>Diagram</b> and <b>Arc</b> to uncover structure and logic.</p></div>}
-        {sub === 'markup' && <MarkupModule {...common} />}{sub === 'phrasing' && <PhrasingModule {...common} />}{sub === 'brackets' && <BracketsModule {...common} />}
+          <p className="mt-6 text-sm text-muted-foreground">Continue with <b>Markup</b> to observe, then <b>Phrasing</b>, <b>Brackets</b>, <b>Diagram</b> and <b>Arc</b>. <b>Visuals</b> draws this passage, not a sample.</p></div>}
+        <DeskBoundary key={sub} name="This step">{sub === 'markup' && <MarkupModule {...common} />}{sub === 'phrasing' && <PhrasingModule {...common} />}{sub === 'brackets' && <BracketsModule {...common} />}
         {sub === 'diagram' && <Suspense fallback={<div className="p-6 text-muted-foreground">Loading diagram…</div>}><DiagramModule {...common} /></Suspense>}
-        {sub === 'arc' && <ArcingModule {...common} />}{sub === 'outline' && <OutlineModule {...common} />}{sub === 'notes' && <NotesModule {...common} />}</>}</div>
+        {sub === 'arc' && <ArcingModule {...common} />}{sub === 'outline' && <OutlineModule {...common} />}{sub === 'visuals' && <VisualsModule {...common} />}{sub === 'notes' && <NotesModule {...common} />}</DeskBoundary></>}</div>
     <Modal open={!!change} onClose={() => setChange(null)} title="Change passage">{change && <div className="space-y-3"><PassagePicker value={change} onChange={setChange} />
       <p className="text-sm text-destructive">Changing the passage text resets markup, phrasing, brackets, arcs and the diagram. Notes are kept.</p>
-      <div className="flex justify-end gap-2"><Button variant="ghost" onClick={() => setChange(null)}>Cancel</Button><Button onClick={() => { up({ passage: change, markup: { ...project.markup, marks: [] }, phrasing: null, brackets: [], arcs: { props: [], rels: [] }, diagram: { nodes: [], edges: [] } }); setChange(null); }}>Apply</Button></div></div>}</Modal>
+      <div className="flex justify-end gap-2"><Button variant="ghost" onClick={() => setChange(null)}>Cancel</Button><Button onClick={() => { up({ passage: change, lineation: {}, markup: { ...project.markup, marks: [] }, phrasing: null, brackets: [], arcs: { props: [], rels: [] }, diagram: { nodes: [], edges: [] } }); setChange(null); }}>Apply</Button></div></div>}</Modal>
   </div>;
 }

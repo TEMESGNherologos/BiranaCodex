@@ -16,6 +16,14 @@ export function openBible(ref: Ref, res = 'kjv', opts: { newTile?: boolean; tile
   return S().openTab({ kind: panel, title: r?.abbr ?? res.toUpperCase(), icon: 'res', props: { key: ['reader', res, opts.newTile ? Math.random() : 0], res, ref, link: 'A', contents: false, insights: kind === 'bible', info: false, tool: 'Home' } },
     { newTile: opts.newTile ?? (kind === 'commentary' && S().tiles.length < 2), tile: opts.tile, reuse: t => t.kind === 'reader' && t.props.res === res && !opts.newTile });
 }
+export function openBook(id: string) {
+  const tab = S().tiles.flatMap(t => t.tabs).find(t => t.kind === "ebook" && t.props.bookId === id)
+  if (tab) { const tile = S().tiles.find(x => x.tabs.some(y => y.id === tab.id))!; S().selectTab(tile.id, tab.id); S().setView("workspace"); return tab.id }
+  return S().openTab({ kind: "ebook", title: "Book", icon: "ebook", props: { key: "ebook:" + id, bookId: id } })
+}
+export function openShelf() {
+  return S().openTab({ kind: "ebook", title: "Shelf", icon: "ebook", props: { key: "shelf" } })
+}
 export function openResource(id: string, opts: { newTile?: boolean } = {}) {
   const r = resourceById(id); if (!r) return;
   if (!r.installed) { S().say(`“${r.title}” is a catalog entry only — its licensed content isn’t bundled.`); return; }
@@ -44,6 +52,11 @@ export function openAssistant(q?: string) {
   const ex = S().tiles.flatMap(t => t.tabs).find(t => t.kind === 'assistant');
   if (ex) { S().updateTab(ex.id, { props: { ...ex.props, pending: q } }); const tile = S().tiles.find(x => x.tabs.some(y => y.id === ex.id))!; S().selectTab(tile.id, ex.id); S().setView('workspace'); return; }
   S().openTab({ kind: 'assistant', title: 'Study Assistant', icon: 'assistant', props: { key: 'assistant', msgs: [], pending: q } }, { tile: S().tiles[0]?.id });
+}
+export function openSettings() {
+  const ex = S().tiles.flatMap(t => t.tabs).find(t => t.kind === 'settings');
+  if (ex) { const tile = S().tiles.find(x => x.tabs.some(y => y.id === ex.id))!; S().selectTab(tile.id, ex.id); S().setView('workspace'); return ex.id; }
+  return S().openTab({ kind: 'settings', title: 'Settings', icon: 'settings', props: { key: 'settings' } });
 }
 export function openPanel(kind: any, title: string, props: Record<string, any> = {}, icon?: string) {
   S().openTab({ kind, title, icon: icon ?? kind, props: { key: kind + JSON.stringify(props), ...props } });
@@ -78,6 +91,18 @@ export function createNote(opts: { title?: string; ref?: { book: string; ch: num
   if (opts.open !== false) { const ex = S().tiles.flatMap(t => t.tabs).find(t => t.kind === 'notes'); if (ex) { S().updateTab(ex.id, { props: { ...ex.props, open: id } }); const tile = S().tiles.find(x => x.tabs.some(y => y.id === ex.id))!; S().selectTab(tile.id, ex.id); S().setView('workspace'); } else S().openTab({ kind: 'notes', title: 'Notes', icon: 'notes', props: { key: 'notes', open: id } }); }
   return id;
 }
-export const openPages = () => S().openTab({ kind: 'pages', title: 'Notes', icon: 'notes', props: { key: 'pages' } });
-export const openDocuments = () => S().openTab({ kind: 'documents', title: 'Exegesis', icon: 'documents', props: { key: 'documents' } });
-export const openComments = () => S().openTab({ kind: 'notes', title: 'Comments', icon: 'notes', props: { key: 'comments' } });
+export function openPages(id?: string) {
+  const ex = S().tiles.flatMap(t => t.tabs).find(t => t.kind === 'pages');
+  if (ex) { if (id) S().updateTab(ex.id, { props: { ...ex.props, open: id } }); const tile = S().tiles.find(x => x.tabs.some(y => y.id === ex.id))!; S().selectTab(tile.id, ex.id); S().setView('workspace'); return; }
+  S().openTab({ kind: 'pages', title: 'Notes', icon: 'notes', props: { key: 'pages', open: id } });
+}
+export function openDocuments(id?: string) {
+  const ex = S().tiles.flatMap(t => t.tabs).find(t => t.kind === 'documents');
+  if (ex) { if (id) S().updateTab(ex.id, { props: { ...ex.props, open: id } }); const tile = S().tiles.find(x => x.tabs.some(y => y.id === ex.id))!; S().selectTab(tile.id, ex.id); S().setView('workspace'); return; }
+  S().openTab({ kind: 'documents', title: 'Exegesis', icon: 'documents', props: { key: 'documents', open: id } });
+}
+export function openComments(id?: string) {
+  const ex = S().tiles.flatMap(t => t.tabs).find(t => t.kind === 'notes');
+  if (ex) { if (id) S().updateTab(ex.id, { props: { ...ex.props, open: id } }); const tile = S().tiles.find(x => x.tabs.some(y => y.id === ex.id))!; S().selectTab(tile.id, ex.id); S().setView('workspace'); return; }
+  S().openTab({ kind: 'notes', title: 'Comments', icon: 'notes', props: { key: 'comments', open: id } });
+}

@@ -7,6 +7,7 @@ import { createPortal } from "react-dom"
 
 // --- Tiptap Core Extensions ---
 import { StarterKit } from "@tiptap/starter-kit"
+import { MermaidCodeBlock } from "@/editors/mermaid-code"
 import { Mention } from "@tiptap/extension-mention"
 import { TaskList, TaskItem } from "@tiptap/extension-list"
 import { Color, TextStyle } from "@tiptap/extension-text-style"
@@ -71,6 +72,7 @@ import { DragContextMenu } from "@/components/tiptap-ui/drag-context-menu"
 
 // --- Lib ---
 import { handleImageUpload, MAX_FILE_SIZE } from "@/lib/tiptap-utils"
+import { toMarkdown } from "@/editors/doc/export"
 
 // --- Styles ---
 import "@/components/tiptap-templates/notion-like/notion-like-editor.scss"
@@ -80,6 +82,8 @@ import { NotionEditorHeader } from "@/components/tiptap-templates/notion-like/no
 import { MobileToolbar } from "@/components/tiptap-templates/notion-like/notion-like-editor-mobile-toolbar"
 import { NotionToolbarFloating } from "@/components/tiptap-templates/notion-like/notion-like-editor-toolbar-floating"
 import { TocSidebar } from "@/components/tiptap-node/toc-node"
+import { useSidebar } from "@/editors/sidebars"
+import { VaultMenu } from "@/editors/vault"
 import {
   TocProvider,
   useToc,
@@ -106,7 +110,7 @@ export interface NotionEditorProps {
   ydoc: YDoc
   placeholder?: string
   /** Called (not debounced) after every content change with the plain text of the page. */
-  onTextChange?: (text: string) => void
+  onTextChange?: (text: string, markdown: string) => void
 }
 
 /** Loading spinner shown while a page is read from IndexedDB. */
@@ -143,12 +147,14 @@ export function EditorContentArea() {
 
 export function EditorProvider({ ydoc, placeholder = "Type '/' for commands…", onTextChange }: NotionEditorProps) {
   const { setTocContent } = useToc()
+  const outline = useSidebar("outline")
   const editor = useEditor({
     immediatelyRender: false,
     editorProps: { attributes: { class: "notion-like-editor" } },
-    onUpdate: ({ editor }) => onTextChange?.(editor.getText()),
+    onUpdate: ({ editor }) => onTextChange?.(editor.getText(), toMarkdown(editor.getJSON())),
     extensions: [
-      StarterKit.configure({ undoRedo: false, horizontalRule: false, dropcursor: { width: 2 }, link: { openOnClick: false } }),
+      StarterKit.configure({ undoRedo: false, codeBlock: false, horizontalRule: false, dropcursor: { width: 2 }, link: { openOnClick: false } }),
+      MermaidCodeBlock,
       HorizontalRule,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Collaboration.configure({ document: ydoc }),
@@ -168,7 +174,7 @@ export function EditorProvider({ ydoc, placeholder = "Type '/' for commands…",
       TaskItem.configure({ nested: true }),
       Highlight.configure({ multicolor: true }),
       Selection,
-      Image,
+      Image.configure({ allowBase64: true }),
       TableOfContents.configure({ getIndex: getHierarchicalIndexes, onUpdate(content) { setTocContent(content) } }),
       TableHandleExtension,
       ListNormalizationExtension,
@@ -188,7 +194,8 @@ export function EditorProvider({ ydoc, placeholder = "Type '/' for commands…",
         <NotionEditorHeader />
         <div className="notion-like-editor-layout">
           <EditorContentArea />
-          <TocSidebar topOffset={48} />
+          <VaultMenu />
+          {outline.open && <TocSidebar topOffset={48} />}
         </div>
         <TableExtendRowColumnButtons />
         <TableHandle portalToBody />

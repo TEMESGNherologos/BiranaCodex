@@ -19,9 +19,9 @@ a { color: var(--primary); text-decoration: none; cursor: pointer; } a:hover { t
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-.app { display: flex; height: 100%; }
+.app { display: flex; height: 100%; min-height: 0; }
 /* ---------- left toolbar ---------- */
-.nav { width: var(--nav-w); flex: none; background: var(--bg); display: flex; flex-direction: column; position: relative; z-index: 30; transition: width .15s; }
+.nav { width: var(--nav-w); flex: none; height: 100%; min-height: 0; background: var(--bg); display: flex; flex-direction: column; position: relative; z-index: 30; transition: width .15s; }
 .app.collapsed .nav { width: var(--nav-w-collapsed); }
 .gobox { display: flex; align-items: center; gap: 8px; padding: 8px 8px 6px; position: relative; }
 .logo-btn { width: 26px; height: 26px; border-radius: 7px; background: var(--primary); color: #fff; display: grid; place-items: center; flex: none; }
@@ -30,7 +30,7 @@ a { color: var(--primary); text-decoration: none; cursor: pointer; } a:hover { t
 .go-suggest { position: absolute; top: 40px; left: 8px; width: 300px; background: var(--surface); border-radius: 6px; box-shadow: var(--shadow); z-index: 60; overflow: hidden; }
 .go-suggest button { display: flex; width: 100%; padding: 7px 12px; gap: 8px; text-align: left; align-items: center; } .go-suggest button:hover, .go-suggest button.on { background: var(--primary-soft); }
 .go-suggest small { color: var(--faint); margin-left: auto; }
-.nav-list { padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; }
+.nav-list { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; }
 .nav-btn { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 6px; width: 100%; text-align: left; color: var(--nav-text); font-weight: 600; font-size: 14px; position: relative; white-space: nowrap; }
 .nav-btn span { overflow: hidden; text-overflow: ellipsis; }
 .vi { font-style: italic; }
@@ -39,7 +39,7 @@ a { color: var(--primary); text-decoration: none; cursor: pointer; } a:hover { t
 .nav-btn .badge { margin-left: auto; font-size: 10px; background: var(--primary); color: #fff; border-radius: 9px; padding: 1px 6px; font-weight: 600; }
 .app.collapsed .nav-btn span, .app.collapsed .nav-btn .badge, .app.collapsed .qa-head, .app.collapsed .foot .signin { display: none; }
 .qa-head { font-size: 12px; font-weight: 600; color: var(--faint); padding: 14px 12px 4px; text-transform: none; }
-.nav-sp { flex: 1; }
+.nav-sp { flex: 0 0 0; }
 .nav-bottom { border-top: 1px solid var(--line2); padding: 6px 4px; }
 .foot { display: flex; align-items: center; gap: 4px; padding: 6px 8px 8px; border-top: 1px solid var(--line2); }
 .icon-btn { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--icon); } .icon-btn:hover { background: var(--hover); }
@@ -48,7 +48,7 @@ a { color: var(--primary); text-decoration: none; cursor: pointer; } a:hover { t
 
 /* ---------- flyouts & menus ---------- */
 .flyout { position: absolute; z-index: 40; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
-.menu { position: absolute; z-index: 50; min-width: 220px; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); padding: 6px; max-height: 80vh; overflow: auto; }
+.menu { position: absolute; z-index: 50; min-width: 220px; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); padding: 6px; max-height: calc(100dvh - 16px); overflow: auto; }
 .menu button, .menu .mi { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border-radius: 5px; text-align: left; white-space: nowrap; }
 .menu button:hover { background: var(--primary-soft); } .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 0; }
 .menu .mh { font-size: 11px; font-weight: 700; color: var(--faint); padding: 6px 10px 2px; text-transform: uppercase; letter-spacing: .04em; }
@@ -66,6 +66,11 @@ a { color: var(--primary); text-decoration: none; cursor: pointer; } a:hover { t
 .facets { width: 210px; overflow: auto; border-right: 1px solid var(--line); padding: 8px 10px; font-size: 13px; flex: none; }
 .facets h5 { margin: 10px 0 4px; font-size: 12px; color: var(--muted); } .facets label { display: flex; gap: 6px; padding: 2px 0; cursor: pointer; } .facets label span { margin-left: auto; color: var(--faint); }
 .lib-list { flex: 1; overflow: auto; list-style: none; margin: 0; padding: 0; }
+.ebook { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); }
+.ebook-host { flex: 1; min-height: 0; }
+.ebook-host foliate-view { display: block; height: 100%; }
+.ebook-text { flex: 1; overflow: auto; margin: 0; padding: 18px 28px 40px; white-space: pre-wrap; font-family: var(--font-read, Georgia, serif); line-height: 1.55; }
+.ebook-mark { width: 42px; flex: none; height: 32px; border-radius: 4px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; text-transform: uppercase; }
 .lib-item { display: flex; gap: 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); width: 100%; text-align: left; align-items: center; } .lib-item:hover { background: var(--primary-soft); }
 .lib-item .t { font-size: 14px; } .lib-item .m { color: var(--muted); font-size: 13px; } .lib-item.off { opacity: .6; }
 .lib-info { width: 270px; flex: none; border-left: 1px solid var(--line); padding: 16px; overflow: auto; font-size: 13px; } .lib-info h3 { margin: 0 0 8px; font-size: 16px; } .lib-info ul { padding-left: 18px; }

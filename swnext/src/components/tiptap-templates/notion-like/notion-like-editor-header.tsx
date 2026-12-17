@@ -2,6 +2,7 @@
 
 // --- Tiptap UI ---
 import { UndoRedoButton } from "@/components/tiptap-ui/undo-redo-button"
+import { TemplateButton } from "@/editors/templates"
 
 // --- UI Primitives ---
 import { Spacer } from "@/components/tiptap-ui-primitive/spacer"
@@ -22,6 +23,7 @@ export function NotionEditorHeader() {
           </ButtonGroup>
           <ButtonGroup>
             <UndoRedoButton action="redo" />
+            <TemplateButton />
           </ButtonGroup>
         </ButtonGroup>
       </div>

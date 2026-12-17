@@ -4,6 +4,7 @@ import type { Ref } from './lib/data';
 import { BRAND } from './config';
 import type { Project, Passage, CustomEvent } from './study/lib/types';
 import { DEFAULT_TAGS } from './study/lib/types';
+import { normalizeProject } from './study/lib/project';
 
 export type PanelKind = 'search' | 'reader' | 'assistant' | 'factbook' | 'notes' | 'favorites' | 'passage' | 'wordstudy' | 'atlas' | 'timeline' | 'compare' | 'projects' | 'study' | 'vocab' | 'graph' | 'lists' | 'pages' | 'documents' | (string & {}) | 'votd' | 'info' | 'help' | 'placeholder';
 export interface Tab { id: string; kind: PanelKind; title: string; icon?: string; props: Record<string, any> }
@@ -24,7 +25,7 @@ interface State {
   collapsed: boolean; flyout: Flyout;
   dismissed: string[];
   notes: Note[]; favs: Fav[]; layouts: Layout[]; history: { label: string; at: number; tab: Omit<Tab, 'id'> }[];
-  settings: { fontSize: number; theme: 'light' | 'dark'; verseNumbers: boolean; entityLinks: boolean; onePerLine: boolean; morphColors: boolean; interlinear: boolean };
+  settings: { fontSize: number; theme: 'light' | 'dark'; verseNumbers: boolean; entityLinks: boolean; onePerLine: boolean; morphColors: boolean; interlinear: boolean; sidebars?: { comments: boolean; notes: boolean; documents: boolean; outline: boolean } };
   highlights: Highlight[]; resMeta: Record<string, { tags: string[]; priority: number }>;
   verseLists: VerseList[]; plans: Record<string, { start: number; done: number[] }>; vocab: Record<string, { box: number; due: number }>;
   lastRef: Ref;
@@ -55,7 +56,7 @@ const equalTab = (a: Omit<Tab, 'id'>, b: Tab) => a.kind === b.kind && JSON.strin
 export const useStore = create<State>()(persist((set, get) => ({
   view: 'home', tiles: [], activeTile: '', collapsed: false, flyout: null, dismissed: [],
   notes: [], favs: [], layouts: [], history: [],
-  settings: { fontSize: 17, theme: 'light', verseNumbers: true, entityLinks: true, onePerLine: false, morphColors: false, interlinear: false },
+  settings: { fontSize: 17, theme: 'light', verseNumbers: true, entityLinks: true, onePerLine: false, morphColors: false, interlinear: false, sidebars: { comments: true, notes: true, documents: true, outline: false } },
   highlights: [], resMeta: {}, verseLists: [], plans: {}, vocab: {},
   projects: [], customEvents: [], lastRef: { book: 'John', ch: 3, v: 16 }, linkSets: { A: { book: 'John', ch: 3, v: 16 } }, toast: null,
 
@@ -110,7 +111,7 @@ export const useStore = create<State>()(persist((set, get) => ({
   updateProject: (id, patch) => set(s => ({ projects: s.projects.map(p => p.id === id ? { ...p, ...(typeof patch === 'function' ? patch(p) : patch), updatedAt: Date.now() } : p) })),
   removeProject: id => set(s => ({ projects: s.projects.filter(p => p.id !== id) })),
   duplicateProject: id => { const p = get().projects.find(x => x.id === id); if (!p) return; const c = JSON.parse(JSON.stringify(p)) as Project; c.id = crypto.randomUUID(); c.title += ' (copy)'; c.createdAt = c.updatedAt = Date.now(); set(s => ({ projects: [c, ...s.projects] })); return c.id; },
-  importProject: p => { const id = crypto.randomUUID(); set(s => ({ projects: [{ ...p, id, updatedAt: Date.now() }, ...s.projects] })); return id; },
+  importProject: p => { const clean = normalizeProject(p); if (!clean) return ''; const id = crypto.randomUUID(); set(s => ({ projects: [{ ...clean, id, updatedAt: Date.now() }, ...s.projects] })); return id; },
   addHighlight: h => set(s => ({ highlights: [...s.highlights.filter(x => !(x.book === h.book && x.ch === h.ch && x.v1 === h.v1 && x.v2 === h.v2)), { ...h, id: uid('hl') }] })),
   clearHighlights: (book, ch, v1, v2) => set(s => ({ highlights: s.highlights.filter(x => !(x.book === book && x.ch === ch && x.v1 <= v2 && x.v2 >= v1)) })),
   setResMeta: (id, m) => set(s => ({ resMeta: { ...s.resMeta, [id]: m } })),

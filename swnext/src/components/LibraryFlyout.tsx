@@ -4,6 +4,8 @@ import { LIBRARY, type Resource } from '../data/catalog';
 import { useStore } from '../store';
 import { useOutside, Cover } from './common';
 import { openResource } from '../lib/open';
+import { Shelf } from '../readest/BookPanel';
+import { openBook } from '../lib/open';
 
 type FacetKey = 'subject' | 'type' | 'author' | 'language' | 'tag';
 let META: Record<string, { tags: string[]; priority: number }> = {};
@@ -30,8 +32,10 @@ export default function LibraryFlyout() {
       <select className="sel" aria-label="Sort" value={sort} onChange={e => setSort(e.target.value as any)}><option value="title">by Title</option><option value="type">by Type</option><option value="language">by Language</option><option value="priority">by Priority</option></select>
       <button className="icon-btn" aria-label="Toggle details" aria-pressed={info} onClick={() => setInfo(i => !i)} style={{ color: 'var(--primary)' }}><Info size={18} /></button>
     </div>
-    {tab === 'Store' ? <div className="empty" style={{ flex: 1, padding: 50 }}><h3>Store</h3><p>This local build has no store. In a connected deployment this tab calls <code>bookstore/*</code> on your backend (see README → Backend contract).</p></div> :
-    <div className="lib-body">
+    {tab === 'Store' ? <div className="empty" style={{ flex: 1, padding: 50 }}><h3>Store</h3><p>This local build has no store. Books you add stay on the device shelf, in the same formats Readest reads.</p></div> :
+    <div className="lib-body" style={{ display: 'flex', minHeight: 0 }}>
+      <div style={{ width: 280, flex: 'none', display: 'flex', borderRight: '1px solid var(--line)', minHeight: 0 }}><Shelf onOpen={id => { openBook(id); s.setFlyout(null) }} /></div>
+      <div style={{ display: 'flex', flex: 1, minWidth: 0 }}>
       {facets && <aside className="facets" aria-label="Filters"><strong>Filter</strong>
         {FACETS.map(f => { const c = counts(f.key); const shown = more[f.key] ? c : c.slice(0, 8); return <div key={f.key}><h5>{f.label}</h5>
           {shown.map(([v, n]) => <label key={v}><input type="checkbox" checked={!!sel[f.key]?.has(v)} onChange={() => toggle(f.key, v)} />{v}<span>{n}</span></label>)}
@@ -47,7 +51,8 @@ export default function LibraryFlyout() {
         <button className="btn sm" onClick={() => openResource(focus.id)}>{focus.installed ? 'Open' : 'Details'}</button><MetaEditor id={focus.id} /></> : <>
         <h3>Your library</h3><ul><li>{LIBRARY.filter(r => r.installed).length} bundled public-domain / open resources.</li><li>{LIBRARY.filter(r => !r.installed).length} catalog entries mirror the metadata from the page you supplied; content is not included.</li><li>Use the filter button to browse by subject, type, author or language.</li></ul></>}
       </aside>}
-    </div>}
+      </div>
+      </div>}
   </div>;
 }
 

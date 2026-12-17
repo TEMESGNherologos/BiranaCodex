@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { EditorContent, EditorContext, useEditor } from "@tiptap/react"
+import { VaultMenu } from "@/editors/vault"
 
 // --- Tiptap Core Extensions ---
 import { StarterKit } from "@tiptap/starter-kit"
+import { MermaidCodeBlock } from "@/editors/mermaid-code"
 import { Image } from "@tiptap/extension-image"
 import { TaskItem, TaskList } from "@tiptap/extension-list"
 import { TextAlign } from "@tiptap/extension-text-align"
@@ -37,6 +39,7 @@ import "@/components/tiptap-node/paragraph-node/paragraph-node.scss"
 
 // --- Tiptap UI ---
 import { HeadingDropdownMenu } from "@/components/tiptap-ui/heading-dropdown-menu"
+import { TemplateButton } from "@/editors/templates"
 import { ImageUploadButton } from "@/components/tiptap-ui/image-upload-button"
 import { ListDropdownMenu } from "@/components/tiptap-ui/list-dropdown-menu"
 import { BlockquoteButton } from "@/components/tiptap-ui/blockquote-button"
@@ -154,6 +157,7 @@ const MainToolbarContent = ({
 
       <ToolbarGroup>
         <ImageUploadButton text="Add" />
+        <TemplateButton />
       </ToolbarGroup>
 
       <Spacer />
@@ -201,7 +205,7 @@ const MobileToolbarContent = ({
   </>
 )
 
-export function SimpleEditor({ content, onChange }: { content?: string; onChange?: (html: string, text: string) => void }) {
+export function SimpleEditor({ content, onChange }: { content?: string; onChange?: (html: string, text: string, json: object) => void }) {
   const isMobile = useIsBreakpoint()
   const { height } = useWindowSize()
   const [mobileView, setMobileView] = useState<"main" | "highlighter" | "link">(
@@ -224,18 +228,20 @@ export function SimpleEditor({ content, onChange }: { content?: string; onChange
     },
     extensions: [
       StarterKit.configure({
+        codeBlock: false,
         horizontalRule: false,
         link: {
           openOnClick: false,
           enableClickSelection: true,
         },
       }),
+      MermaidCodeBlock,
       HorizontalRule,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       TaskList,
       TaskItem.configure({ nested: true }),
       Highlight.configure({ multicolor: true }),
-      Image,
+      Image.configure({ allowBase64: true }),
       Typography,
       Superscript,
       Subscript,
@@ -253,7 +259,7 @@ export function SimpleEditor({ content, onChange }: { content?: string; onChange
       }),
     ],
     content: content ?? "<p></p>",
-    onUpdate: ({ editor }) => onChange?.(editor.getHTML(), editor.getText()),
+    onUpdate: ({ editor }) => onChange?.(editor.getHTML(), editor.getText(), editor.getJSON()),
   })
 
   const rect = useCursorVisibility({
@@ -329,6 +335,7 @@ export function SimpleEditor({ content, onChange }: { content?: string; onChange
           role="presentation"
           className="simple-editor-content"
         />
+        <VaultMenu />
       </EditorContext.Provider>
     </div>
   )
