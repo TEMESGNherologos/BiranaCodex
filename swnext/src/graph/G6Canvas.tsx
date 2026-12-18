@@ -59,7 +59,7 @@ export function G6Canvas({ nodes, edges, showLabels, dark, onSelect }: { nodes: 
           layout: { type: "d3-force", manyBody: { strength: -280 }, link: { distance: 120 }, collide: { radius: 36 } },
           behaviors: ["drag-canvas", "zoom-canvas", "drag-element"],
         })
-        graph.on(NodeEvent.CLICK, (event: { target?: { id?: string } }) => { const id = event.target?.id; if (id) pick.current(id) })
+        graph.on(NodeEvent.CLICK, (event: any) => { const id = event?.target?.id; if (id) pick.current(id) })
         await graph.render()
         destroy = () => graph.destroy()
       } catch (err) {

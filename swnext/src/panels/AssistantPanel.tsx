@@ -1,50 +1,159 @@
-import { useEffect, useRef, useState } from 'react';
-import { Sparkles, Send, Trash2 } from 'lucide-react';
-import { useStore, type Tab } from '../store';
-import { ask, type Msg, type Cite } from '../api/assistant';
-import { openBible, openFactbook } from '../lib/open';
-import { ASSISTANT_URL } from '../config';
+"use client"
+import { useEffect, useRef, useState } from "react"
+import { Send } from "lucide-react"
+import { ask, type CiteAction, type Msg } from "../api/assistant"
+import { openBible, openFactbook } from "../lib/open"
+import { useStore, type Tab } from "../store"
 
-const SAMPLES = ['Who was Rahab and why does she matter in Matthew 1?', 'Where is Jesus called the cornerstone in Scripture?', 'What does Easton say about faith?', 'Explain John 3:16'];
-
-function Illustration() {
-  return <svg width="150" height="110" viewBox="0 0 150 110" fill="none" aria-hidden="true">
-    <defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8b5cf6" /><stop offset="1" stopColor="#22d3ee" /></linearGradient></defs>
-    <rect x="8" y="18" width="70" height="46" rx="10" stroke="url(#ag)" strokeWidth="2" /><circle cx="36" cy="40" r="11" stroke="#1e6afe" strokeWidth="2" /><path d="M44 48l8 8" stroke="#1e6afe" strokeWidth="2" strokeLinecap="round" />
-    <rect x="62" y="40" width="64" height="40" rx="10" stroke="url(#ag)" strokeWidth="2" fill="var(--surface)" /><text x="90" y="68" fontSize="22" fill="#1e6afe" textAnchor="middle" fontFamily="system-ui">?</text>
-    <path d="M30 100l45-10 45 10M75 90v-0" stroke="url(#ag)" strokeWidth="2" /><path d="M118 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" stroke="#1e6afe" strokeWidth="1.5" /></svg>;
-}
+const SAMPLES = [
+  "What does John 3:16 mean?",
+  "Tell me about Melchizedek",
+  "Where does Scripture talk about grace and faith?",
+  "Explain Psalm 23",
+]
 
 export default function AssistantPanel({ tab }: { tab: Tab }) {
-  const s = useStore(); const p = tab.props; const msgs: Msg[] = p.msgs ?? [];
-  const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const end = useRef<HTMLDivElement>(null);
-  const patch = (x: Record<string, any>) => s.updateTab(tab.id, t => ({ props: { ...t.props, ...x } }));
-  const send = async (q: string) => {
-    if (!q.trim() || busy) return; setBusy(true); setText('');
-    const next: Msg[] = [...msgs, { role: 'user', text: q }]; patch({ msgs: next, pending: undefined });
-    try { const a = await ask(q, next); patch({ msgs: [...next, { role: 'assistant', answer: a }] }); }
-    catch (e: any) { patch({ msgs: [...next, { role: 'assistant', error: e?.message ?? 'Something went wrong.' }] }); }
-    setBusy(false);
-  };
-  useEffect(() => { if (p.pending) send(p.pending); }, [p.pending]); // eslint-disable-line
-  useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs.length, busy]);
-  const open = (c: Cite) => { const a = c.action; if (a.t === 'ref') openBible(a.ref, a.res); else openFactbook({ type: a.t, id: a.id }); };
+  const updateTab = useStore((s) => s.updateTab)
+  const msgs: Msg[] = tab.props.msgs ?? []
+  const [input, setInput] = useState("")
+  const [busy, setBusy] = useState(false)
+  const endRef = useRef<HTMLDivElement>(null)
 
-  return <div className="asst">
-    <div className="asst-scroll" aria-live="polite">
-      {!msgs.length && <div className="asst-hero"><Illustration /><h2 style={{ margin: '6px 0 10px' }}>Just ask. I’ll use your books to answer questions like…</h2>
-        {SAMPLES.map(q => <button key={q} className="q-chip" onClick={() => send(q)}>{q}</button>)}
-        <div className="ai-note"><Sparkles size={12} />{ASSISTANT_URL ? 'This feature uses AI. Always double-check results.' : 'Local retrieval mode — answers are matched from installed texts, no AI model attached.'}</div></div>}
-      {msgs.map((m, i) => m.role === 'user' ? <div key={i} className="msg u">{m.text}</div> :
-        <div key={i} className="msg a">{m.error ? <p style={{ color: 'var(--danger)' }}>{m.error}</p> : m.answer!.paras.map((t, j) => <p key={j} style={{ whiteSpace: 'pre-wrap', color: j === m.answer!.paras.length - 1 && m.answer!.mode === 'local' ? 'var(--muted)' : undefined, fontSize: j === m.answer!.paras.length - 1 && m.answer!.mode === 'local' ? 12 : undefined }}>{t}</p>)}
-          {m.answer && m.answer.cites.length > 0 && <div>{m.answer.cites.map((c, k) => <button key={k} className="cite" onClick={() => open(c)}>{c.label}</button>)}</div>}</div>)}
-      {busy && <div className="msg a" style={{ color: 'var(--muted)' }}>Searching your books…</div>}
-      <div ref={end} />
+  const submit = async (question: string) => {
+    const q = question.trim()
+    if (!q || busy) return
+    const nextMsgs: Msg[] = [...msgs, { role: "user", text: q }]
+    updateTab(tab.id, { props: { msgs: nextMsgs, pending: undefined } })
+    setInput("")
+    setBusy(true)
+    try {
+      const answer = await ask(q, nextMsgs)
+      updateTab(tab.id, (prev) => ({
+        props: {
+          msgs: [...(prev.props.msgs ?? nextMsgs), { role: "assistant", answer }],
+          pending: undefined,
+        },
+      }))
+    } catch (e: any) {
+      updateTab(tab.id, (prev) => ({
+        props: {
+          msgs: [
+            ...(prev.props.msgs ?? nextMsgs),
+            { role: "assistant", error: e?.message || String(e) },
+          ],
+          pending: undefined,
+        },
+      }))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    const pending = tab.props.pending
+    if (typeof pending === "string" && pending.trim()) {
+      void submit(pending)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab.props.pending])
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [msgs.length, busy])
+
+  const followCite = (action: CiteAction) => {
+    if (action.t === "ref") openBible(action.ref, action.res)
+    else openFactbook({ type: action.t, id: action.id })
+  }
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
+      <div className="ptool">
+        <strong style={{ fontSize: 13 }}>Study Assistant</strong>
+        <span className="pill" style={{ marginLeft: "auto" }}>
+          Local retrieval
+        </span>
+      </div>
+      <div style={{ flex: 1, overflow: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+        {msgs.length === 0 && (
+          <div style={{ maxWidth: 620, margin: "24px auto", textAlign: "center" }}>
+            <h3 style={{ margin: "0 0 8px" }}>Ask a passage, person, or topic</h3>
+            <p style={{ color: "var(--muted)", margin: "0 0 16px" }}>
+              Retrieves matching KJV verses, cross-references, Factbook profiles, and Easton dictionary entries.
+            </p>
+            <div className="chips" style={{ justifyContent: "center" }}>
+              {SAMPLES.map((q) => (
+                <button key={q} className="chip" onClick={() => void submit(q)}>
+                  {q}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {msgs.map((m, i) => (
+          <div
+            key={i}
+            style={{
+              alignSelf: m.role === "user" ? "flex-end" : "stretch",
+              maxWidth: m.role === "user" ? "82%" : 740,
+              background: m.role === "user" ? "var(--primary)" : "var(--surface)",
+              color: m.role === "user" ? "#fff" : "var(--text)",
+              border: m.role === "user" ? "none" : "1px solid var(--line)",
+              borderRadius: 10,
+              padding: "10px 14px",
+            }}
+          >
+            {m.text && <div style={{ whiteSpace: "pre-wrap" }}>{m.text}</div>}
+            {m.error && <div style={{ color: "#dc2626" }}>{m.error}</div>}
+            {m.answer && (
+              <div style={{ display: "grid", gap: 8 }}>
+                {m.answer.paras.map((p, pi) => (
+                  <p key={pi} style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.55 }}>
+                    {p}
+                  </p>
+                ))}
+                {m.answer.cites.length > 0 && (
+                  <div className="chips" style={{ marginTop: 4 }}>
+                    {m.answer.cites.map((c, ci) => (
+                      <button key={ci} className="chip" onClick={() => followCite(c.action)}>
+                        {c.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+        {busy && <div style={{ color: "var(--muted)", fontSize: 13 }}>Searching installed texts…</div>}
+        <div ref={endRef} />
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          void submit(input)
+        }}
+        style={{
+          display: "flex",
+          gap: 8,
+          padding: 10,
+          borderTop: "1px solid var(--line)",
+          background: "var(--surface)",
+        }}
+      >
+        <input
+          className="field"
+          style={{ flex: 1 }}
+          placeholder="Ask about a verse, person, place, or doctrine…"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
+        <button className="btn sm" disabled={busy || !input.trim()}>
+          <Send size={14} /> Ask
+        </button>
+      </form>
     </div>
-    <form className="compose" onSubmit={e => { e.preventDefault(); send(text); }}>
-      <textarea aria-label="Ask a question" placeholder="Ask a question about the Bible…" value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(text); } }} />
-      <button className="btn" disabled={busy || !text.trim()} aria-label="Send"><Send size={16} /></button>
-      {msgs.length > 0 && <button type="button" className="icon-btn" aria-label="Clear conversation" title="Clear conversation" onClick={() => patch({ msgs: [] })}><Trash2 size={16} /></button>}
-    </form>
-  </div>;
+  )
 }

@@ -4,7 +4,6 @@ import { fromYaml } from "./vault"
 import type { NoteProp } from "./note-props"
 import { MermaidView } from "./mermaid-view"
 import { PlantUmlView } from "./plantuml-view"
-import { FlexDemo } from "./flex-demo"
 import { markdownToHtml } from "./md-html"
 
 export function splitFrontmatter(src: string) {
@@ -24,15 +23,14 @@ export function parseNoteFile(text: string): { title: string; tags: string[]; pr
 export function MarkdownView({ source }: { source: string }) {
   const { body } = splitFrontmatter(source.replace(/^\uFEFF/, ""))
   const blocks: ReactNode[] = []
-  const re = /```(mermaid|plantuml|flex)[^\n]*\n([\s\S]*?)```/gi
+  const re = /```(mermaid|plantuml)[^\n]*\n([\s\S]*?)```/gi
   let last = 0
   let m: RegExpExecArray | null
   let n = 0
   while ((m = re.exec(body))) {
     if (m.index > last) blocks.push(<div key={`t${n}`} className="md-body" dangerouslySetInnerHTML={{ __html: markdownToHtml(body.slice(last, m.index)) }} />)
     const code = m[2]
-    const kind = m[1].toLowerCase()
-    blocks.push(kind === "plantuml" ? <PlantUmlView key={`p${n}`} source={code} /> : kind === "flex" ? <FlexDemo key={`f${n}`} source={code} /> : <MermaidView key={`m${n}`} source={code} />)
+    blocks.push(m[1].toLowerCase() === "plantuml" ? <PlantUmlView key={`p${n}`} source={code} /> : <MermaidView key={`m${n}`} source={code} />)
     last = m.index + m[0].length
     n++
   }

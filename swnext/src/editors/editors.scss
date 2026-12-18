@@ -2,7 +2,7 @@
 .sw-editor-host { display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--surface); }
 .sw-editor-host .simple-editor-wrapper, .sw-editor-host .notion-like-editor-wrapper { width: 100%; height: 100%; overflow: auto; }
 .sw-editor-host .simple-editor-content { max-width: 720px; }
-.sw-editor-host .spinner-container { min-height: 0; flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; }
+.sw-editor-host .spinner-container { min-height: 200px; }
 .sw-editor-host .notion-like-editor-layout { min-height: 0; }
 
 .comment-dock { display: flex; flex-direction: column; height: 300px; flex: none; border-top: 2px solid var(--primary); background: var(--surface); min-height: 0; }

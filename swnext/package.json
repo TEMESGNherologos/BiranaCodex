@@ -3,9 +3,9 @@
   "version": "0.3.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -H 0.0.0.0 -p 8080",
-    "build": "next build",
-    "start": "next start -H 0.0.0.0 -p 8080",
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "NODE_ENV=production next build --webpack",
+    "start": "next start -H 0.0.0.0 -p 3000",
     "typecheck": "tsc --noEmit",
     "data:fetch": "bash scripts/fetch_sources.sh",
     "data:build": "python3 scripts/build_data.py",

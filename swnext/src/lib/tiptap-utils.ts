@@ -1,20 +1,8 @@
-import type { Node as PMNode } from "@tiptap/pm/model"
+import type { Node as PMNode, ResolvedPos } from "@tiptap/pm/model"
 import type { Transaction } from "@tiptap/pm/state"
-import { clsx, type ClassValue } from "clsx"
-import {
-  AllSelection,
-  NodeSelection,
-  Selection,
-  TextSelection,
-} from "@tiptap/pm/state"
-import { cellAround, CellSelection } from "@tiptap/pm/tables"
-import {
-  findParentNodeClosestToPos,
-  type Editor,
-  type NodeWithPos,
-} from "@tiptap/react"
+import type { Editor } from "@tiptap/react"
 
-export const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
+export const MAX_FILE_SIZE = 5 * 1024 * 1024
 
 export const MAC_SYMBOLS: Record<string, string> = {
   mod: "⌘",
@@ -25,14 +13,21 @@ export const MAC_SYMBOLS: Record<string, string> = {
   alt: "⌥",
   option: "⌥",
   shift: "⇧",
-  backspace: "Del",
-  delete: "⌦",
   enter: "⏎",
+  return: "⏎",
+  backspace: "⌫",
+  delete: "⌦",
   escape: "⎋",
-  capslock: "⇪",
-} as const
+  esc: "⎋",
+  tab: "⇥",
+  space: "␣",
+  up: "↑",
+  down: "↓",
+  left: "←",
+  right: "→",
+}
 
-export const SR_ONLY = {
+export const SR_ONLY: React.CSSProperties = {
   position: "absolute",
   width: "1px",
   height: "1px",
@@ -42,644 +37,329 @@ export const SR_ONLY = {
   clip: "rect(0, 0, 0, 0)",
   whiteSpace: "nowrap",
   borderWidth: 0,
-} as const
-
-export function cn(...inputs: ClassValue[]): string {
-  return clsx(inputs)
 }
 
-/**
- * Determines if the current platform is macOS
- * @returns boolean indicating if the current platform is Mac
- */
+export function cn(...classes: unknown[]): string {
+  return classes
+    .filter((c): c is string => typeof c === "string" && c.trim().length > 0)
+    .join(" ")
+}
+
 export function isMac(): boolean {
-  return (
-    typeof navigator !== "undefined" &&
-    navigator.platform.toLowerCase().includes("mac")
-  )
+  if (typeof navigator === "undefined") return false
+  return /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)
 }
 
-/**
- * Formats a shortcut key based on the platform (Mac or non-Mac)
- * @param key - The key to format (e.g., "ctrl", "alt", "shift")
- * @param isMac - Boolean indicating if the platform is Mac
- * @param capitalize - Whether to capitalize the key (default: true)
- * @returns Formatted shortcut key symbol
- */
-export const formatShortcutKey = (
-  key: string,
-  isMac: boolean,
-  capitalize: boolean = true
-) => {
-  if (isMac) {
-    const lowerKey = key.toLowerCase()
-    return MAC_SYMBOLS[lowerKey] || (capitalize ? key.toUpperCase() : key)
-  }
-
-  return capitalize ? key.charAt(0).toUpperCase() + key.slice(1) : key
+export function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max)
 }
 
-/**
- * Parses a shortcut key string into an array of formatted key symbols
- * @param shortcutKeys - The string of shortcut keys (e.g., "ctrl-alt-shift")
- * @param delimiter - The delimiter used to split the keys (default: "-")
- * @param capitalize - Whether to capitalize the keys (default: true)
- * @returns Array of formatted shortcut key symbols
- */
-export const parseShortcutKeys = (props: {
+export function formatShortcutKey(
+  shortcutKeys: string | undefined,
+  delimiter = "+",
+  capitalize = true
+): string[] {
+  if (!shortcutKeys) return []
+  const mac = isMac()
+  return shortcutKeys
+    .split(delimiter)
+    .map((k) => k.trim())
+    .filter(Boolean)
+    .map((k) => {
+      const lower = k.toLowerCase()
+      if (mac && MAC_SYMBOLS[lower]) return MAC_SYMBOLS[lower]
+      if (lower === "mod") return mac ? "⌘" : "Ctrl"
+      return capitalize ? k.charAt(0).toUpperCase() + k.slice(1) : k
+    })
+}
+
+export function parseShortcutKeys(props: {
   shortcutKeys: string | undefined
   delimiter?: string
   capitalize?: boolean
-}) => {
-  const { shortcutKeys, delimiter = "+", capitalize = true } = props
-
-  if (!shortcutKeys) return []
-
-  return shortcutKeys
-    .split(delimiter)
-    .map((key) => key.trim())
-    .map((key) => formatShortcutKey(key, isMac(), capitalize))
+}): string[] {
+  return formatShortcutKey(
+    props.shortcutKeys,
+    props.delimiter ?? "+",
+    props.capitalize ?? true
+  )
 }
 
-/**
- * Checks if a mark exists in the editor schema
- * @param markName - The name of the mark to check
- * @param editor - The editor instance
- * @returns boolean indicating if the mark exists in the schema
- */
-export const isMarkInSchema = (
-  markName: string,
-  editor: Editor | null
-): boolean => {
-  if (!editor?.schema) return false
-  return editor.schema.spec.marks.get(markName) !== undefined
-}
-
-/**
- * Checks if a node exists in the editor schema
- * @param nodeName - The name of the node to check
- * @param editor - The editor instance
- * @returns boolean indicating if the node exists in the schema
- */
-export const isNodeInSchema = (
-  nodeName: string,
-  editor: Editor | null
-): boolean => {
-  if (!editor?.schema) return false
-  return editor.schema.spec.nodes.get(nodeName) !== undefined
-}
-
-/**
- * Moves the focus to the next node in the editor
- * @param editor - The editor instance
- * @returns boolean indicating if the focus was moved
- */
-export function focusNextNode(editor: Editor) {
-  const { state, view } = editor
-  const { doc, selection } = state
-
-  const nextSel = Selection.findFrom(selection.$to, 1, true)
-  if (nextSel) {
-    view.dispatch(state.tr.setSelection(nextSel).scrollIntoView())
-    return true
-  }
-
-  const paragraphType = state.schema.nodes.paragraph
-  if (!paragraphType) {
-    console.warn("No paragraph node type found in schema.")
-    return false
-  }
-
-  const end = doc.content.size
-  const para = paragraphType.create()
-  let tr = state.tr.insert(end, para)
-
-  // Place the selection inside the new paragraph
-  const $inside = tr.doc.resolve(end + 1)
-  tr = tr.setSelection(TextSelection.near($inside)).scrollIntoView()
-  view.dispatch(tr)
-  return true
-}
-
-/**
- * Checks if a value is a valid number (not null, undefined, or NaN)
- * @param value - The value to check
- * @returns boolean indicating if the value is a valid number
- */
 export function isValidPosition(pos: number | null | undefined): pos is number {
-  return typeof pos === "number" && pos >= 0
+  return typeof pos === "number" && Number.isFinite(pos) && pos >= 0
 }
-
-/**
- * Checks if one or more extensions are registered in the Tiptap editor.
- * @param editor - The Tiptap editor instance
- * @param extensionNames - A single extension name or an array of names to check
- * @returns True if at least one of the extensions is available, false otherwise
- */
-// This check runs from render/selection paths, so an absent extension would
-// otherwise repeat the hint on every update — remember what was already
-// reported and say it once.
-const warnedMissingExtensions = new Set<string>()
 
 export function isExtensionAvailable(
   editor: Editor | null,
   extensionNames: string | string[],
-  options?: {
-    /**
-     * Skip the missing-extension console hint. Pass `true` when absence is a
-     * supported state the caller handles gracefully (e.g. a
-     * `hideWhenUnavailable` button probing whether to render at all) rather
-     * than a configuration mistake worth flagging.
-     */
-    silent?: boolean
-  }
+  _opts?: { silent?: boolean }
 ): boolean {
-  if (!editor || editor.isDestroyed) return false
-
-  const names = Array.isArray(extensionNames)
-    ? extensionNames
-    : [extensionNames]
-
-  const extensions = editor.extensionManager?.extensions
-  if (!extensions) return false
-
-  const found = names.some((name) =>
-    extensions.some((ext) => ext.name === name)
-  )
-
-  if (!found && !options?.silent) {
-    const key = names.join(", ")
-
-    if (!warnedMissingExtensions.has(key)) {
-      warnedMissingExtensions.add(key)
-      console.warn(
-        `None of the extensions [${key}] were found in the editor schema. Ensure they are included in the editor configuration.`
-      )
-    }
-  }
-
-  return found
+  if (!editor) return false
+  const names = Array.isArray(extensionNames) ? extensionNames : [extensionNames]
+  const loaded = editor.extensionManager.extensions.map((e) => e.name)
+  return names.some((name) => loaded.includes(name))
 }
 
-/**
- * Finds a node at the specified position with error handling
- * @param editor The Tiptap editor instance
- * @param position The position in the document to find the node
- * @returns The node at the specified position, or null if not found
- */
-export function findNodeAtPosition(editor: Editor, position: number) {
-  try {
-    const node = editor.state.doc.nodeAt(position)
-    if (!node) {
-      console.warn(`No node found at position ${position}`)
-      return null
-    }
-    return node
-  } catch (error) {
-    console.error(`Error getting node at position ${position}:`, error)
-    return null
-  }
+export function isNodeInSchema(nodeName: string, editor: Editor | null): boolean {
+  if (!editor?.schema) return false
+  return Boolean(editor.schema.nodes[nodeName])
 }
 
-/**
- * Finds the position and instance of a node in the document
- * @param props Object containing editor, node (optional), and nodePos (optional)
- * @param props.editor The Tiptap editor instance
- * @param props.node The node to find (optional if nodePos is provided)
- * @param props.nodePos The position of the node to find (optional if node is provided)
- * @returns An object with the position and node, or null if not found
- */
-export function findNodePosition(props: {
+export function isMarkInSchema(markName: string, editor: Editor | null): boolean {
+  if (!editor?.schema) return false
+  return Boolean(editor.schema.marks[markName])
+}
+
+export function isNodeTypeSelected(
+  editor: Editor | null,
+  types: string[] = [],
+  checkAncestor = false
+): boolean {
+  if (!editor || !editor.state.selection) return false
+  const { selection } = editor.state
+  if ("node" in selection && selection.node) {
+    const nodeName = (selection.node as PMNode).type.name
+    if (types.includes(nodeName)) return true
+  }
+  if (checkAncestor) {
+    const { $from } = selection
+    for (let d = $from.depth; d >= 0; d--) {
+      if (types.includes($from.node(d).type.name)) return true
+    }
+  }
+  return types.some((t) => editor.isActive(t))
+}
+
+export function selectionWithinConvertibleTypes(
+  editor: Editor | null,
+  types: string[] = []
+): boolean {
+  if (!editor || types.length === 0) return false
+  const { $from } = editor.state.selection
+  for (let d = $from.depth; d >= 0; d--) {
+    if (types.includes($from.node(d).type.name)) return true
+  }
+  return false
+}
+
+export function findNodePosition(params: {
   editor: Editor | null
   node?: PMNode | null
   nodePos?: number | null
 }): { pos: number; node: PMNode } | null {
-  const { editor, node, nodePos } = props
-
+  const { editor, node, nodePos } = params
   if (!editor || !editor.state?.doc) return null
 
-  // Zero is valid position
-  const hasValidNode = node !== undefined && node !== null
-  const hasValidPos = isValidPosition(nodePos)
-
-  if (!hasValidNode && !hasValidPos) {
-    return null
+  if (isValidPosition(nodePos)) {
+    try {
+      const atPos = editor.state.doc.nodeAt(nodePos)
+      if (atPos) return { pos: nodePos, node: atPos }
+    } catch {
+      // ignore invalid position
+    }
   }
 
-  // First search for the node in the document if we have a node
-  if (hasValidNode) {
-    let foundPos = -1
-    let foundNode: PMNode | null = null
-
-    editor.state.doc.descendants((currentNode, pos) => {
-      // TODO: Needed?
-      // if (currentNode.type && currentNode.type.name === node!.type.name) {
-      if (currentNode === node) {
-        foundPos = pos
-        foundNode = currentNode
+  if (node) {
+    let found: { pos: number; node: PMNode } | null = null
+    editor.state.doc.descendants((cur, pos) => {
+      if (found) return false
+      if (cur === node) {
+        found = { pos, node: cur }
         return false
       }
       return true
     })
-
-    if (foundPos !== -1 && foundNode !== null) {
-      return { pos: foundPos, node: foundNode }
-    }
-  }
-
-  // If we have a valid position, use findNodeAtPosition
-  if (hasValidPos) {
-    const nodeAtPos = findNodeAtPosition(editor, nodePos!)
-    if (nodeAtPos) {
-      return { pos: nodePos!, node: nodeAtPos }
-    }
+    return found
   }
 
   return null
 }
 
-/**
- * Determines whether the current selection contains a node whose type matches
- * any of the provided node type names. A name also matches the node types in
- * the schema group of that name, so `"image"` covers every node built from
- * the shared image extension, whatever the node is called.
- * @param editor Tiptap editor instance
- * @param nodeTypeNames List of node type or group names to match against
- * @param checkAncestorNodes Whether to check ancestor node types up the depth chain
- */
-export function isNodeTypeSelected(
-  editor: Editor | null,
-  nodeTypeNames: string[] = [],
-  checkAncestorNodes: boolean = false
-): boolean {
-  if (!editor || !editor.state.selection) return false
+export function getSelectedNodesOfType(
+  selection: Editor["state"]["selection"],
+  types: string[]
+): { node: PMNode; pos: number }[] {
+  const result: { node: PMNode; pos: number }[] = []
+  if (!selection) return result
 
+  if ("node" in selection && selection.node) {
+    const n = selection.node as PMNode
+    if (types.includes(n.type.name)) {
+      result.push({ node: n, pos: selection.from })
+      return result
+    }
+  }
+
+  const { $from, $to } = selection
+  const doc = $from.doc
+  doc.nodesBetween($from.pos, $to.pos, (node, pos) => {
+    if (types.includes(node.type.name)) {
+      result.push({ node, pos })
+    }
+  })
+
+  if (result.length === 0) {
+    for (let d = $from.depth; d > 0; d--) {
+      const n = $from.node(d)
+      if (types.includes(n.type.name)) {
+        result.push({ node: n, pos: $from.before(d) })
+        break
+      }
+    }
+  }
+
+  return result
+}
+
+export function getSelectedBlockNodes(editor: Editor): PMNode[] {
+  const blocks: PMNode[] = []
+  if (!editor?.state) return blocks
+  const { $from, $to } = editor.state.selection
+  editor.state.doc.nodesBetween($from.pos, $to.pos, (node) => {
+    if (node.isBlock) {
+      blocks.push(node)
+      return false
+    }
+    return true
+  })
+  return blocks
+}
+
+export function selectCurrentBlockContent(editor: Editor): void {
+  if (!editor?.state) return
   const { selection } = editor.state
-  if (selection.empty) return false
-
-  const matches = (node: PMNode) =>
-    nodeTypeNames.some(
-      (name) => node.type.name === name || node.type.isInGroup(name)
-    )
-
-  // Direct node selection check
-  if (selection instanceof NodeSelection) {
-    const selectedNode = selection.node
-    return selectedNode ? matches(selectedNode) : false
+  if (!selection.empty) return
+  const { $from } = selection
+  if ($from.depth < 1) return
+  const start = $from.start($from.depth)
+  const end = $from.end($from.depth)
+  if (end > start) {
+    editor.commands.setTextSelection({ from: start, to: end })
   }
-
-  // Depth-based ancestor node check
-  if (checkAncestorNodes) {
-    const { $from } = selection
-    for (let depth = $from.depth; depth > 0; depth--) {
-      if (matches($from.node(depth))) {
-        return true
-      }
-    }
-  }
-
-  return false
 }
 
-/**
- * Check whether the current selection is fully within nodes
- * whose type names are in the provided `types` list.
- *
- * - NodeSelection → checks the selected node.
- * - Text/AllSelection → ensures all textblocks within [from, to) are allowed.
- */
-export function selectionWithinConvertibleTypes(
+export function getAnchorNodeAndPos(
   editor: Editor,
-  types: string[] = []
-): boolean {
-  if (!editor || types.length === 0) return false
-
-  const { state } = editor
-  const { selection } = state
-  const allowed = new Set(types)
-
-  if (selection instanceof NodeSelection) {
-    const nodeType = selection.node?.type?.name
-    return !!nodeType && allowed.has(nodeType)
+  node?: PMNode | null,
+  nodePos?: number | null
+): { pos: number; node: PMNode } | null {
+  const found = findNodePosition({ editor, node, nodePos })
+  if (found) return found
+  const { $from } = editor.state.selection
+  if ($from.depth >= 1) {
+    return { pos: $from.before(1), node: $from.node(1) }
   }
+  return null
+}
 
-  if (selection instanceof TextSelection || selection instanceof AllSelection) {
-    let valid = true
-    state.doc.nodesBetween(selection.from, selection.to, (node) => {
-      if (node.isTextblock && !allowed.has(node.type.name)) {
-        valid = false
-        return false // stop early
+export function findParentNodeClosestToPos(
+  $pos: ResolvedPos,
+  predicate: (node: PMNode) => boolean
+): { pos: number; start: number; depth: number; node: PMNode } | undefined {
+  for (let i = $pos.depth; i > 0; i--) {
+    const node = $pos.node(i)
+    if (predicate(node)) {
+      return {
+        pos: i > 0 ? $pos.before(i) : 0,
+        start: $pos.start(i),
+        depth: i,
+        node,
       }
-      return valid
-    })
-    return valid
-  }
-
-  return false
-}
-
-/**
- * Reads an image file and returns a data URL the editor can render immediately.
- * Large photos are scaled down so the note stays a single file.
- */
-export const handleImageUpload = async (
-  file: File,
-  onProgress?: (event: { progress: number }) => void,
-  abortSignal?: AbortSignal
-): Promise<string> => {
-  if (!file) throw new Error("No file provided")
-  if (!file.type.startsWith("image/")) throw new Error("Choose an image file")
-  if (file.size > MAX_FILE_SIZE) {
-    throw new Error(`File size exceeds maximum allowed (${MAX_FILE_SIZE / (1024 * 1024)}MB)`)
-  }
-  if (abortSignal?.aborted) throw new Error("Upload cancelled")
-  onProgress?.({ progress: 20 })
-  const url = await readImageFile(file)
-  if (abortSignal?.aborted) throw new Error("Upload cancelled")
-  onProgress?.({ progress: 100 })
-  return url
-}
-
-function readAsDataUrl(file: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(String(reader.result))
-    reader.onerror = () => reject(reader.error ?? new Error("Could not read that image"))
-    reader.readAsDataURL(file)
-  })
-}
-
-function readImageFile(file: File): Promise<string> {
-  if (file.type === "image/gif" || file.type === "image/svg+xml") return readAsDataUrl(file)
-  return new Promise((resolve, reject) => {
-    const objectUrl = URL.createObjectURL(file)
-    const img = new Image()
-    img.onload = () => {
-      const max = 1600
-      const scale = Math.min(1, max / Math.max(img.width, img.height, 1))
-      const canvas = document.createElement("canvas")
-      canvas.width = Math.max(1, Math.round(img.width * scale))
-      canvas.height = Math.max(1, Math.round(img.height * scale))
-      const ctx = canvas.getContext("2d")
-      if (!ctx) { URL.revokeObjectURL(objectUrl); readAsDataUrl(file).then(resolve, reject); return }
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-      URL.revokeObjectURL(objectUrl)
-      const type = file.type === "image/png" || file.type === "image/webp" ? file.type : "image/jpeg"
-      resolve(canvas.toDataURL(type, 0.86))
     }
-    img.onerror = () => { URL.revokeObjectURL(objectUrl); readAsDataUrl(file).then(resolve, reject) }
-    img.src = objectUrl
-  })
-}
-
-type ProtocolOptions = {
-  /**
-   * The protocol scheme to be registered.
-   * @default '''
-   * @example 'ftp'
-   * @example 'git'
-   */
-  scheme: string
-
-  /**
-   * If enabled, it allows optional slashes after the protocol.
-   * @default false
-   * @example true
-   */
-  optionalSlashes?: boolean
-}
-
-type ProtocolConfig = Array<ProtocolOptions | string>
-
-const ATTR_WHITESPACE =
-  // eslint-disable-next-line no-control-regex
-  /[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g
-
-export function isAllowedUri(
-  uri: string | undefined,
-  protocols?: ProtocolConfig
-) {
-  const allowedProtocols: string[] = [
-    "http",
-    "https",
-    "ftp",
-    "ftps",
-    "mailto",
-    "tel",
-    "callto",
-    "sms",
-    "cid",
-    "xmpp",
-  ]
-
-  if (protocols) {
-    protocols.forEach((protocol) => {
-      const nextProtocol =
-        typeof protocol === "string" ? protocol : protocol.scheme
-
-      if (nextProtocol) {
-        allowedProtocols.push(nextProtocol)
-      }
-    })
   }
+  return undefined
+}
 
-  return (
-    !uri ||
-    uri.replace(ATTR_WHITESPACE, "").match(
-      new RegExp(
-        // eslint-disable-next-line no-useless-escape
-        `^(?:(?:${allowedProtocols.join("|")}):|[^a-z]|[a-z0-9+.\-]+(?:[^a-z+.\-:]|$))`,
-        "i"
-      )
-    )
-  )
+export function updateNodesAttr<T = any>(
+  tr: Transaction,
+  targets: { node: PMNode; pos: number }[],
+  attrName: string,
+  valueOrUpdater: T | ((prev: T) => T)
+): boolean {
+  let changed = false
+  for (const { node, pos } of targets) {
+    const prev = node.attrs?.[attrName] as T
+    const next =
+      typeof valueOrUpdater === "function"
+        ? (valueOrUpdater as (p: T) => T)(prev)
+        : valueOrUpdater
+    if (prev !== next) {
+      tr.setNodeMarkup(pos, undefined, { ...node.attrs, [attrName]: next })
+      changed = true
+    }
+  }
+  return changed
 }
 
 export function sanitizeUrl(
   inputUrl: string,
-  baseUrl: string,
-  protocols?: ProtocolConfig
+  baseUrl?: string,
+  protocols: string[] = ["http", "https", "mailto", "tel"]
 ): string {
+  const trimmed = inputUrl.trim()
+  if (!trimmed) return "#"
+  if (trimmed.startsWith("/") || trimmed.startsWith("#")) return trimmed
   try {
-    const url = new URL(inputUrl, baseUrl)
-
-    if (isAllowedUri(url.href, protocols)) {
-      return url.href
-    }
+    const parsed = new URL(trimmed, baseUrl || "https://example.com")
+    const proto = parsed.protocol.replace(":", "").toLowerCase()
+    if (!protocols.includes(proto)) return "#"
+    return trimmed
   } catch {
-    // If URL creation fails, it's considered invalid
+    return "#"
   }
-  return "#"
 }
 
-/**
- * Update a single attribute on multiple nodes.
- *
- * @param tr - The transaction to mutate
- * @param targets - Array of { node, pos }
- * @param attrName - Attribute key to update
- * @param next - New value OR updater function receiving previous value
- *               Pass `undefined` to remove the attribute.
- * @returns true if at least one node was updated, false otherwise
- */
-export function updateNodesAttr<A extends string = string, V = unknown>(
-  tr: Transaction,
-  targets: readonly NodeWithPos[],
-  attrName: A,
-  next: V | ((prev: V | undefined) => V | undefined)
-): boolean {
-  if (!targets.length) return false
-
-  let changed = false
-
-  for (const { pos } of targets) {
-    // Always re-read from the transaction's current doc
-    const currentNode = tr.doc.nodeAt(pos)
-    if (!currentNode) continue
-
-    const prevValue = (currentNode.attrs as Record<string, unknown>)[
-      attrName
-    ] as V | undefined
-    const resolvedNext =
-      typeof next === "function"
-        ? (next as (p: V | undefined) => V | undefined)(prevValue)
-        : next
-
-    if (prevValue === resolvedNext) continue
-
-    const nextAttrs: Record<string, unknown> = { ...currentNode.attrs }
-    if (resolvedNext === undefined) {
-      // Remove the key entirely instead of setting null
-      delete nextAttrs[attrName]
-    } else {
-      nextAttrs[attrName] = resolvedNext
+export function handleImageUpload(
+  file: File,
+  onProgress?: (event: { progress: number }) => void,
+  abortSignal?: AbortSignal
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error("No file selected"))
+      return
     }
-
-    tr.setNodeMarkup(pos, undefined, nextAttrs)
-    changed = true
-  }
-
-  return changed
-}
-
-/**
- * Selects the entire content of the current block node if the selection is empty.
- * If the selection is not empty, it does nothing.
- * @param editor The Tiptap editor instance
- */
-export function selectCurrentBlockContent(editor: Editor) {
-  const { selection, doc } = editor.state
-
-  if (!selection.empty) return
-
-  const $pos = selection.$from
-  let blockNode = null
-  let blockPos = -1
-
-  for (let depth = $pos.depth; depth >= 0; depth--) {
-    const node = $pos.node(depth)
-    const pos = $pos.start(depth)
-
-    if (node.isBlock && node.textContent.trim()) {
-      blockNode = node
-      blockPos = pos
-      break
+    if (file.size > MAX_FILE_SIZE) {
+      reject(new Error("File size exceeds 5MB limit"))
+      return
     }
-  }
-
-  if (blockNode && blockPos >= 0) {
-    const from = blockPos
-    const to = blockPos + blockNode.nodeSize - 2 // -2 to exclude the closing tag
-
-    if (from < to) {
-      const $from = doc.resolve(from)
-      const $to = doc.resolve(to)
-      const newSelection = TextSelection.between($from, $to, 1)
-
-      if (newSelection && !selection.eq(newSelection)) {
-        editor.view.dispatch(editor.state.tr.setSelection(newSelection))
+    const reader = new FileReader()
+    const onAbort = () => {
+      reader.abort()
+      reject(new Error("Upload cancelled"))
+    }
+    abortSignal?.addEventListener("abort", onAbort, { once: true })
+    reader.onprogress = (ev) => {
+      if (ev.lengthComputable) {
+        onProgress?.({ progress: Math.round((ev.loaded / ev.total) * 100) })
       }
     }
-  }
-}
-
-/**
- * Retrieves all nodes of specified types from the current selection.
- * @param selection The current editor selection
- * @param allowedNodeTypes An array of node type names to look for (e.g., ["image", "table"])
- * @returns An array of objects containing the node and its position
- */
-export function getSelectedNodesOfType(
-  selection: Selection,
-  allowedNodeTypes: string[]
-): NodeWithPos[] {
-  const results: NodeWithPos[] = []
-  const allowed = new Set(allowedNodeTypes)
-
-  if (selection instanceof CellSelection) {
-    selection.forEachCell((node: PMNode, pos: number) => {
-      if (allowed.has(node.type.name)) {
-        results.push({ node, pos })
-      }
-    })
-    return results
-  }
-
-  if (selection instanceof NodeSelection) {
-    const { node, from: pos } = selection
-    if (node && allowed.has(node.type.name)) {
-      results.push({ node, pos })
+    reader.onload = () => {
+      abortSignal?.removeEventListener("abort", onAbort)
+      onProgress?.({ progress: 100 })
+      if (typeof reader.result === "string") resolve(reader.result)
+      else reject(new Error("Failed to read image"))
     }
-    return results
-  }
-
-  const { $anchor } = selection
-  const cell = cellAround($anchor)
-
-  if (cell) {
-    const cellNode = selection.$anchor.doc.nodeAt(cell.pos)
-    if (cellNode && allowed.has(cellNode.type.name)) {
-      results.push({ node: cellNode, pos: cell.pos })
-      return results
+    reader.onerror = () => {
+      abortSignal?.removeEventListener("abort", onAbort)
+      reject(new Error("Failed to read image"))
     }
-  }
-
-  // Fallback: find parent nodes of allowed types
-  const parentNode = findParentNodeClosestToPos($anchor, (node) =>
-    allowed.has(node.type.name)
-  )
-
-  if (parentNode) {
-    results.push({ node: parentNode.node, pos: parentNode.pos })
-  }
-
-  return results
-}
-
-/**
- * Clamps a value between min and max bounds
- */
-export function clamp(value: number, min: number, max: number): number {
-  return Math.max(min, Math.min(value, max))
-}
-
-export function getSelectedBlockNodes(editor: Editor): PMNode[] {
-  const { doc } = editor.state
-  const { from, to } = editor.state.selection
-
-  const blocks: PMNode[] = []
-  const seen = new Set<number>()
-
-  doc.nodesBetween(from, to, (node, pos) => {
-    if (!node.isBlock) return
-
-    if (!seen.has(pos)) {
-      seen.add(pos)
-      blocks.push(node)
-    }
-
-    return false
+    reader.readAsDataURL(file)
   })
+}
 
-  return blocks
+export function focusNextNode(editor: Editor): boolean {
+  const { state, view } = editor
+  const { selection } = state
+  const nextPos = Math.min(state.doc.content.size, selection.to + 1)
+  try {
+    const tr = state.tr.setSelection(
+      (selection.constructor as any).near(state.doc.resolve(nextPos))
+    )
+    view.dispatch(tr)
+    view.focus()
+    return true
+  } catch {
+    return false
+  }
 }
